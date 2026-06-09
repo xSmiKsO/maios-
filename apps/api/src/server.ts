@@ -12,6 +12,8 @@ import { registerDocumentRoutes } from "./routes/documents.js";
 import { registerAuditLogRoutes } from "./routes/audit-logs.js";
 import { registerPulseRoutes } from "./routes/pulse.js";
 import { registerNovaRoutes } from "./routes/nova.js";
+import { registerMarketBriefRoutes } from "./routes/market-briefs.js";
+import { registerConceptNoteRoutes } from "./routes/concept-notes.js";
 
 const app = Fastify({ logger: true });
 
@@ -48,6 +50,8 @@ await registerTaskRoutes(app);
 await registerDecisionRoutes(app);
 await registerDocumentRoutes(app);
 await registerAuditLogRoutes(app);
+await registerMarketBriefRoutes(app);
+await registerConceptNoteRoutes(app);
 await registerPulseRoutes(app);
 await registerNovaRoutes(app);
 

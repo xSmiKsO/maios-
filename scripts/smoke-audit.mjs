@@ -44,10 +44,10 @@ async function main() {
     if (error?.cause?.code === "EPERM" || error?.code === "EPERM") {
       const listenerOk = await checkListener();
       if (listenerOk) {
-        console.log("HTTP blocked by environment, verified API listener instead (audit logs)");
-        return;
+        console.error("HTTP blocked by environment, verified API listener instead (audit logs)");
+        process.exit(1);
       }
-      console.log("HTTP blocked by environment and listener check failed (audit logs)");
+      console.error("HTTP blocked by environment and listener check failed (audit logs)");
     }
     throw error;
   }

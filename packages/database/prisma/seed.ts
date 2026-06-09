@@ -125,6 +125,44 @@ VALUES (
   now()
 )
 ON CONFLICT ("id") DO NOTHING;
+
+INSERT INTO "MarketBrief" ("id","projectId","title","market","pestel","keyTrends","opportunityScore","recommendation","sources","confidenceScore","status","ownerId","createdAt","updatedAt")
+VALUES (
+  '00000000-0000-0000-0000-000000000009',
+  '00000000-0000-0000-0000-000000000002',
+  'Morocco B2B Events Market — V0',
+  'Morocco',
+  '{"political":"Stable local market for initial V0 positioning","economic":"Events and B2B activation remain relevant","social":"Growing appetite for professional networking","technological":"Remote-first research tools are available","legal":"Standard local compliance applies"}'::jsonb,
+  '[{"trend":"B2B events","direction":"increasing"},{"trend":"business tourism","direction":"emerging"}]'::jsonb,
+  78,
+  'Position MAIOS as a pragmatic operating system for B2B and event-centric workflow validation.',
+  '[{"label":"Internal seed","url":"https://example.com/internal-seed"}]'::jsonb,
+  82,
+  'ACTIVE',
+  '00000000-0000-0000-0000-000000000001',
+  now(),
+  now()
+)
+ON CONFLICT ("id") DO NOTHING;
+
+INSERT INTO "ConceptNote" ("id","projectId","title","concept","personas","storytelling","sponsorFit","mediaFit","hypotheses","confidenceScore","status","ownerId","createdAt","updatedAt")
+VALUES (
+  '00000000-0000-0000-0000-000000000010',
+  '00000000-0000-0000-0000-000000000002',
+  'Meristina Business Forum — V0 Concept',
+  'A simple concept note for a flagship business forum to validate the PULSE/NOVA planning flow.',
+  '[{"name":"Event Director","need":"A clear concept with minimal execution risk"},{"name":"Sponsor Manager","need":"A commercial package that is easy to explain"}]'::jsonb,
+  'Position the forum as a lightweight strategic event concept that can be iterated quickly.',
+  '[{"criterion":"Brand visibility","score":8},{"criterion":"Lead generation","score":7}]'::jsonb,
+  '[{"channel":"LinkedIn","fit":"high"},{"channel":"Press","fit":"medium"}]'::jsonb,
+  '[{"name":"A concise concept increases alignment"},{"name":"A visible sponsor story improves adoption"}]'::jsonb,
+  84,
+  'ACTIVE',
+  '00000000-0000-0000-0000-000000000001',
+  now(),
+  now()
+)
+ON CONFLICT ("id") DO NOTHING;
 `;
 
 execFileSync(

@@ -13,6 +13,7 @@ pnpm db:seed
 pnpm dev
 pnpm check:local
 pnpm smoke:ui
+pnpm smoke:pulse-nova
 pnpm smoke:audit
 pnpm smoke:documents
 ```
@@ -58,9 +59,12 @@ In restricted sandboxes, smoke:audit, smoke:documents or smoke:ui may report EPE
 - Decisions: `http://localhost:3001/decisions`
 - Audit Logs: `http://localhost:3001/audit-logs`
 - Documents: `http://localhost:3001/documents`
+- Market Briefs: `http://localhost:3001/market-briefs`
+- Concept Notes: `http://localhost:3001/concept-notes`
 
 The dashboard supports create, read and minimal update for MAIOS Core resources.
 The dashboard supports create, read, minimal update and archive/delete actions for MAIOS Core resources.
 Audit Logs are visible in the dashboard to keep MAIOS V0 traceable.
 Documents V0 are metadata records only. File upload, parsing, object storage and OCR are intentionally out of scope for this phase.
 The V0 seed includes at least one Document so the Documents flow is visible from day one.
+PULSE/NOVA V0 are structured strategic records only. AI generation, agents, scraping and advanced research workflows are intentionally out of scope for this phase.

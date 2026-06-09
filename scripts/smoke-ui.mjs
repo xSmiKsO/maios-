@@ -1,5 +1,16 @@
 const baseUrl = process.env.DASHBOARD_URL ?? "http://127.0.0.1:3001";
-const paths = ["/", "/projects", "/companies", "/contacts", "/documents", "/tasks", "/decisions", "/audit-logs"];
+const paths = [
+  "/",
+  "/projects",
+  "/companies",
+  "/contacts",
+  "/documents",
+  "/market-briefs",
+  "/concept-notes",
+  "/tasks",
+  "/decisions",
+  "/audit-logs",
+];
 const dashboardUrl = new URL(baseUrl);
 const dashboardPort = Number(dashboardUrl.port || 3001);
 
@@ -45,14 +56,14 @@ async function main() {
     } catch (error) {
       lastError = error;
       if (error?.cause?.code === "EPERM" || error?.code === "EPERM") {
-        const listenerOk = await checkListener();
-        if (listenerOk) {
-          console.log(`HTTP blocked by environment, verified port listener instead (${baseUrl})`);
-          return;
-        }
-        console.log(`HTTP blocked by environment and listener check failed (${baseUrl})`);
-        break;
+      const listenerOk = await checkListener();
+      if (listenerOk) {
+        console.error(`HTTP blocked by environment, verified port listener instead (${baseUrl})`);
+        process.exit(1);
       }
+      console.error(`HTTP blocked by environment and listener check failed (${baseUrl})`);
+      break;
+    }
       if (attempt < 5) {
         await sleep(500);
       }
