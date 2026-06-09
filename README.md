@@ -74,6 +74,10 @@ Pas de microservices, pas de multi-agent autonome, pas de Kubernetes, pas de dat
 
 Voir `docs/setup.md` pour les prérequis et le cas des environnements sans réseau.
 
+## Roadmap
+
+Voir `docs/roadmap.md` pour le principe "Intake First", les responsabilités des objets métier et la trajectoire MAIOS V0.1 Stable → INTAKE V1 → PULSE V1 → NOVA V1 → MEXA V1 → MERLIN V1.
+
 ## Prisma 7 / local bootstrap notes
 
 The root scripts load `.env` with `dotenv-cli`, so prefer running database and dev commands from the repo root:
