@@ -56,6 +56,14 @@ async function main() {
     "POST /projects",
   ).then((response) => response.json());
 
+  const searchedProjects = await assertOk(
+    await fetch(`${baseUrl}/projects?q=${encodeURIComponent("API Smoke Project")}`),
+    "GET /projects?q",
+  ).then((response) => response.json());
+  if (!searchedProjects.some((item) => item.id === project.id)) {
+    throw new Error("Search projects did not include the created project");
+  }
+
   await assertOk(
     await fetch(`${baseUrl}/projects/${project.id}`, {
       method: "PATCH",
@@ -244,6 +252,14 @@ async function main() {
     response.json(),
   );
   assertEqual(deletedProject.status, "ARCHIVED", "Project status after delete");
+
+  const archivedProjects = await assertOk(
+    await fetch(`${baseUrl}/projects?status=ARCHIVED`),
+    "GET /projects?status",
+  ).then((response) => response.json());
+  if (!archivedProjects.some((item) => item.id === project.id)) {
+    throw new Error("Status projects did not include the archived project");
+  }
 
   await fetch(`${baseUrl}/decisions/${decision.id}`, { method: "DELETE" }).then(async (response) => {
     if (response.status !== 204 && response.status !== 404) {

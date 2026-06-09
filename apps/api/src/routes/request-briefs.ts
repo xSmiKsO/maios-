@@ -3,14 +3,16 @@ import { Prisma, prisma } from "@maios/database";
 import { writeAuditLog } from "@maios/security";
 import { idSchema, createRequestBriefSchema, updateRequestBriefSchema } from "@maios/shared";
 import { buildRequestBriefMarkdown } from "./export-markdown.js";
+import { parseListQuery } from "./list-query.js";
 
 export async function registerRequestBriefRoutes(app: FastifyInstance) {
   app.get("/request-briefs", async (request) => {
-    const query = request.query as { projectId?: string } | undefined;
+    const query = parseListQuery(request.query);
+    const where = buildWhere(query);
     return prisma.requestBrief.findMany({
-      take: 50,
+      take: query.limit,
       orderBy: { createdAt: "desc" },
-      where: query?.projectId ? { projectId: query.projectId } : undefined,
+      where,
       include: {
         project: { select: { id: true, title: true } },
       },
@@ -143,4 +145,34 @@ function zParams(params: unknown) {
 
 function toJsonValue(value: unknown): Prisma.InputJsonValue {
   return JSON.parse(JSON.stringify(value)) as Prisma.InputJsonValue;
+}
+
+function buildWhere(query: ReturnType<typeof parseListQuery>) {
+  const conditions = [];
+
+  if (query.projectId) {
+    conditions.push({ projectId: query.projectId });
+  }
+
+  if (query.status) {
+    conditions.push({ status: query.status });
+  }
+
+  if (query.q) {
+    conditions.push({
+      OR: [
+        { title: { contains: query.q, mode: Prisma.QueryMode.insensitive } },
+        { requestType: { contains: query.q, mode: Prisma.QueryMode.insensitive } },
+        { clientType: { contains: query.q, mode: Prisma.QueryMode.insensitive } },
+        { industry: { contains: query.q, mode: Prisma.QueryMode.insensitive } },
+        { geography: { contains: query.q, mode: Prisma.QueryMode.insensitive } },
+        { objective: { contains: query.q, mode: Prisma.QueryMode.insensitive } },
+        { targetAudience: { contains: query.q, mode: Prisma.QueryMode.insensitive } },
+        { source: { contains: query.q, mode: Prisma.QueryMode.insensitive } },
+        { project: { is: { title: { contains: query.q, mode: Prisma.QueryMode.insensitive } } } },
+      ],
+    });
+  }
+
+  return conditions.length ? { AND: conditions } : undefined;
 }

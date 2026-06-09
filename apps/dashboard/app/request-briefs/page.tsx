@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ResourceForm } from "../../components/resource-form";
+import { ListFilters } from "../../components/list-filters";
 import { apiBaseUrl, fetchJson } from "../../lib/api";
+import { buildQueryString, readSearchParam, resolveSearchParams, type SearchParams } from "../../lib/search-params";
 import { entityStatuses } from "@maios/shared";
 
 type RequestBrief = {
@@ -16,8 +18,14 @@ type RequestBrief = {
 
 type ProjectOption = { id: string; title: string };
 
-export default async function RequestBriefsPage() {
-  const [itemsResult, projectsResult] = await Promise.all([loadRequestBriefs(), loadProjects()]);
+export default async function RequestBriefsPage({ searchParams }: { searchParams?: SearchParams }) {
+  const filters = await resolveSearchParams(searchParams);
+  const q = readSearchParam(filters, "q");
+  const status = readSearchParam(filters, "status");
+  const projectId = readSearchParam(filters, "projectId");
+  const limit = readSearchParam(filters, "limit");
+
+  const [itemsResult, projectsResult] = await Promise.all([loadRequestBriefs({ q, status, projectId, limit }), loadProjects()]);
 
   return (
     <main className="stack">
@@ -61,6 +69,8 @@ export default async function RequestBriefsPage() {
         }}
       />
 
+      <ListFilters q={q} status={status} projectId={projectId} includeProjectFilter projectOptions={projectsResult.items} />
+
       <section className="card">
         <div className="section-head">
           <h2>INTAKE Request Briefs</h2>
@@ -86,9 +96,12 @@ export default async function RequestBriefsPage() {
   );
 }
 
-async function loadRequestBriefs() {
+async function loadRequestBriefs(filters: { q?: string; status?: string; projectId?: string; limit?: string }) {
   try {
-    return { items: await fetchJson<RequestBrief[]>("/request-briefs"), error: null as string | null };
+    return {
+      items: await fetchJson<RequestBrief[]>(`/request-briefs${buildQueryString(filters)}`),
+      error: null as string | null,
+    };
   } catch {
     return { items: [] as RequestBrief[], error: "Failed to load request briefs." };
   }

@@ -1,25 +1,19 @@
 import type { FastifyInstance } from "fastify";
-import { prisma } from "@maios/database";
+import { Prisma, prisma } from "@maios/database";
 import { writeAuditLog } from "@maios/security";
 import { createProjectSchema, idSchema, updateProjectSchema } from "@maios/shared";
 import { buildProjectMarkdown } from "./export-markdown.js";
+import { parseListQuery } from "./list-query.js";
 
 export async function registerProjectRoutes(app: FastifyInstance) {
   app.get("/projects", async (request) => {
-    const query = request.query as { q?: string; limit?: string };
-    const take = Math.min(Number(query.limit ?? 50), 100);
+    const query = parseListQuery(request.query);
+    const where = buildWhere(query);
 
     return prisma.project.findMany({
-      take,
+      take: query.limit,
       orderBy: { createdAt: "desc" },
-      where: query.q
-        ? {
-            OR: [
-              { title: { contains: query.q, mode: "insensitive" } },
-              { description: { contains: query.q, mode: "insensitive" } },
-            ],
-          }
-        : undefined,
+      where,
       include: {
         _count: {
           select: {
@@ -156,4 +150,25 @@ export async function registerProjectRoutes(app: FastifyInstance) {
 function zParams(params: unknown) {
   const parsed = idSchema.parse((params as { id?: unknown }).id);
   return { id: parsed };
+}
+
+function buildWhere(query: ReturnType<typeof parseListQuery>) {
+  const conditions = [];
+
+  if (query.status) {
+    conditions.push({ status: query.status });
+  }
+
+  if (query.q) {
+    conditions.push({
+      OR: [
+        { title: { contains: query.q, mode: Prisma.QueryMode.insensitive } },
+        { description: { contains: query.q, mode: Prisma.QueryMode.insensitive } },
+        { source: { contains: query.q, mode: Prisma.QueryMode.insensitive } },
+        { nextAction: { contains: query.q, mode: Prisma.QueryMode.insensitive } },
+      ],
+    });
+  }
+
+  return conditions.length ? { AND: conditions } : undefined;
 }
