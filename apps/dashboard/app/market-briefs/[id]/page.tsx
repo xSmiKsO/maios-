@@ -2,7 +2,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DeleteButton } from "../../../components/delete-button";
 import { ResourceForm } from "../../../components/resource-form";
+import { StatusBadge } from "../../../components/status-badge";
 import { apiBaseUrl, fetchJson } from "../../../lib/api";
+import { formatDateTime } from "../../../lib/format";
 import { entityStatuses } from "@maios/shared";
 
 type MarketBrief = {
@@ -108,7 +110,7 @@ export default async function MarketBriefDetailPage({ params }: { params: Promis
           </div>
         </div>
         <p className="muted">
-          {brief.market} · {brief.status} · {brief.confidenceScore} · {formatDate(brief.createdAt)}
+          {brief.market} · <StatusBadge status={brief.status} /> · {brief.confidenceScore} · {formatDateTime(brief.createdAt)}
         </p>
         <dl className="stack">
           <div>
@@ -120,7 +122,7 @@ export default async function MarketBriefDetailPage({ params }: { params: Promis
           <div><dt>PESTEL</dt><dd><pre>{formatJson(brief.pestel)}</pre></dd></div>
           <div><dt>Key trends</dt><dd><pre>{formatJson(brief.keyTrends)}</pre></dd></div>
           <div><dt>Sources</dt><dd><pre>{formatJson(brief.sources)}</pre></dd></div>
-          <div><dt>Updated at</dt><dd>{formatDate(brief.updatedAt)}</dd></div>
+          <div><dt>Updated at</dt><dd>{formatDateTime(brief.updatedAt)}</dd></div>
         </dl>
       </section>
     </main>
@@ -148,10 +150,6 @@ function withCurrentProject(items: ProjectOption[], project?: { id: string; titl
   if (!project) return items;
   if (items.some((item) => item.id === project.id)) return items;
   return [project, ...items];
-}
-
-function formatDate(value: string) {
-  return new Date(value).toLocaleString();
 }
 
 function formatJson(value: unknown) {

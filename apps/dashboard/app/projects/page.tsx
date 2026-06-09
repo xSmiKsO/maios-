@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { ResourceForm } from "../../components/resource-form";
 import { ListFilters } from "../../components/list-filters";
+import { StatusBadge } from "../../components/status-badge";
 import { fetchJson } from "../../lib/api";
 import { apiBaseUrl } from "../../lib/api";
+import { formatDateTime } from "../../lib/format";
 import { buildQueryString, readSearchParam, resolveSearchParams, type SearchParams } from "../../lib/search-params";
 
 type Project = {
@@ -53,7 +55,7 @@ export default async function ProjectsPage({ searchParams }: { searchParams?: Se
             <Link key={project.id} href={`/projects/${project.id}`} className="item item-link">
               <strong>{project.title}</strong>
               <p className="muted">
-                {project.status} · {project.lifecycleStage} · {formatDate(project.createdAt)}
+                <StatusBadge status={project.status} /> · {project.lifecycleStage} · {formatDateTime(project.createdAt)}
               </p>
               {project.nextAction ? <p>{project.nextAction}</p> : null}
             </Link>
@@ -70,8 +72,4 @@ async function loadProjects(filters: { q?: string; status?: string; limit?: stri
   } catch {
     return { items: [] as Project[], error: "Failed to load projects." };
   }
-}
-
-function formatDate(value: string) {
-  return new Date(value).toLocaleString();
 }

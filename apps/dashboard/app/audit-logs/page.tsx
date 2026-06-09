@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { fetchJson } from "../../lib/api";
+import { formatDateTime } from "../../lib/format";
 
 type AuditActor = { id: string; name?: string | null; email?: string | null };
 type AuditLog = {
@@ -27,7 +28,7 @@ export default async function AuditLogsPage() {
             <Link key={log.id} href={`/audit-logs/${log.id}`} className="item item-link">
               <strong>{log.action}</strong>
               <p className="muted">
-                {log.objectType} · {log.objectId} · {new Date(log.createdAt).toLocaleString()}
+                {log.objectType} · {log.objectId} · {formatDateTime(log.createdAt)}
               </p>
               <p className="muted">{log.actor?.name ?? log.actor?.email ?? "System"}</p>
             </Link>

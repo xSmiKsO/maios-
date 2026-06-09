@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ResourceForm } from "../../components/resource-form";
+import { StatusBadge } from "../../components/status-badge";
 import { apiBaseUrl, fetchJson } from "../../lib/api";
+import { formatDateTime } from "../../lib/format";
 import { documentTypes, entityStatuses, lifecycleStages } from "@maios/shared";
 
 type DocumentRecord = {
@@ -83,7 +85,7 @@ export default async function DocumentsPage() {
             <Link key={document.id} href={`/documents/${document.id}`} className="item item-link">
               <strong>{document.title}</strong>
               <p className="muted">
-                {document.type} · {document.status} · {document.lifecycleStage} · {formatDate(document.createdAt)}
+                {document.type} · <StatusBadge status={document.status} /> · {document.lifecycleStage} · {formatDateTime(document.createdAt)}
               </p>
               <p className="muted">
                 {document.project?.title ?? "-"} · {document.company?.name ?? "-"}
@@ -118,8 +120,4 @@ async function loadCompanies() {
   } catch {
     return { items: [] as CompanyOption[], error: "Failed to load companies." };
   }
-}
-
-function formatDate(value: string) {
-  return new Date(value).toLocaleString();
 }

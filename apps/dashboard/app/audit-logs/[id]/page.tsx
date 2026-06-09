@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { fetchJson } from "../../../lib/api";
+import { formatDateTime } from "../../../lib/format";
 
 type AuditActor = { id: string; name?: string | null; email?: string | null };
 type AuditLog = {
@@ -38,7 +39,7 @@ export default async function AuditLogDetailPage({ params }: { params: Promise<{
           <Link href="/audit-logs">Back to list</Link>
         </div>
         <p className="muted">
-          {log.objectType} · {log.objectId} · {new Date(log.createdAt).toLocaleString()}
+          {log.objectType} · {log.objectId} · {formatDateTime(log.createdAt)}
         </p>
         <dl className="stack">
           <div><dt>Actor</dt><dd>{log.actor?.name ?? log.actor?.email ?? "System"}</dd></div>

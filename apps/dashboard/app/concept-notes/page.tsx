@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { ResourceForm } from "../../components/resource-form";
 import { ListFilters } from "../../components/list-filters";
+import { StatusBadge } from "../../components/status-badge";
 import { apiBaseUrl, fetchJson } from "../../lib/api";
+import { formatDateTime } from "../../lib/format";
 import { buildQueryString, readSearchParam, resolveSearchParams, type SearchParams } from "../../lib/search-params";
 import { entityStatuses } from "@maios/shared";
 
@@ -75,7 +77,7 @@ export default async function ConceptNotesPage({ searchParams }: { searchParams?
             <Link key={note.id} href={`/concept-notes/${note.id}`} className="item item-link">
               <strong>{note.title}</strong>
               <p className="muted">
-                {note.status} · {note.confidenceScore} · {formatDate(note.createdAt)}
+                <StatusBadge status={note.status} /> · {note.confidenceScore} · {formatDateTime(note.createdAt)}
               </p>
               <p className="muted">{note.project?.title ?? "-"}</p>
             </Link>
@@ -103,8 +105,4 @@ async function loadProjects() {
   } catch {
     return { items: [] as ProjectOption[], error: "Failed to load projects." };
   }
-}
-
-function formatDate(value: string) {
-  return new Date(value).toLocaleString();
 }

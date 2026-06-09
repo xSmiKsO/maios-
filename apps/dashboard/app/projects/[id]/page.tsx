@@ -2,8 +2,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DeleteButton } from "../../../components/delete-button";
 import { ResourceForm } from "../../../components/resource-form";
+import { StatusBadge } from "../../../components/status-badge";
 import { fetchJson } from "../../../lib/api";
 import { apiBaseUrl } from "../../../lib/api";
+import { formatDateTime } from "../../../lib/format";
 
 type Project = {
   id: string;
@@ -86,7 +88,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
           </div>
         </div>
         <p className="muted">
-          {project.status} · {project.lifecycleStage} · {formatDate(project.createdAt)}
+          <StatusBadge status={project.status} /> · {project.lifecycleStage} · {formatDateTime(project.createdAt)}
         </p>
         <dl className="stack">
           <div><dt>Kind</dt><dd>{project.kind ?? "-"}</dd></div>
@@ -105,7 +107,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
             <Link key={brief.id} href={`/request-briefs/${brief.id}`} className="item item-link">
               <strong>{brief.title}</strong>
               <p className="muted">
-                {brief.status} · {formatDate(brief.createdAt)}
+                <StatusBadge status={brief.status} /> · {formatDateTime(brief.createdAt)}
               </p>
             </Link>
           ))}
@@ -120,7 +122,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
             <Link key={brief.id} href={`/market-briefs/${brief.id}`} className="item item-link">
               <strong>{brief.title}</strong>
               <p className="muted">
-                {brief.status} · {formatDate(brief.createdAt)}
+                <StatusBadge status={brief.status} /> · {formatDateTime(brief.createdAt)}
               </p>
             </Link>
           ))}
@@ -135,7 +137,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
             <Link key={note.id} href={`/concept-notes/${note.id}`} className="item item-link">
               <strong>{note.title}</strong>
               <p className="muted">
-                {note.status} · {formatDate(note.createdAt)}
+                <StatusBadge status={note.status} /> · {formatDateTime(note.createdAt)}
               </p>
             </Link>
           ))}
@@ -152,8 +154,4 @@ async function loadProject(id: string) {
     const message = error instanceof Error && error.message.includes("404") ? "not-found" : "Failed to load project.";
     return { item: null, error: message } satisfies LoadResult;
   }
-}
-
-function formatDate(value: string) {
-  return new Date(value).toLocaleString();
 }
