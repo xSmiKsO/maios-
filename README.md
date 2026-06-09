@@ -26,6 +26,28 @@ Construire le noyau minimal autour de :
 - MarketBrief ;
 - ConceptNote.
 
+## Intake First
+
+MAIOS adopte un principe "Intake First" :
+
+- on ne passe pas directement d'une idée à une solution ;
+- toute initiative commence par la compréhension et la qualification du besoin ;
+- le futur objet métier d'entrée sera `RequestBrief` ;
+- `RequestBrief` représente la demande ou l'idée avant `MarketBrief`, `ConceptNote`, `ResearchFinding`, `ResearchNote`, `StrategyMemo` ou `ExecutiveBrief` ;
+- aucun workflow PULSE, NOVA, MEXA ou MERLIN ne doit démarrer sans `RequestBrief` ou besoin qualifié équivalent.
+
+Roadmap cible :
+
+`MAIOS V0.1 Stable → INTAKE V1 → PULSE V1 → NOVA V1 → MEXA V1 → MERLIN V1`
+
+Responsabilités :
+
+- `RequestBrief` = comprendre le besoin ;
+- `MarketBrief` = comprendre le marché ;
+- `ConceptNote` = concevoir l'opportunité ;
+- `ResearchFinding` / `ResearchNote` = collecter et structurer les preuves ;
+- `StrategyMemo` / `ExecutiveBrief` = formuler les recommandations.
+
 ## Installation
 
 ```bash
