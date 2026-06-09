@@ -80,7 +80,10 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
       <section className="card">
         <div className="section-head">
           <h2>{project.title}</h2>
-          <Link href="/projects">Back to list</Link>
+          <div className="inline-actions">
+            <Link href={`/projects/${project.id}/export.md`}>Export Markdown</Link>
+            <Link href="/projects">Back to list</Link>
+          </div>
         </div>
         <p className="muted">
           {project.status} · {project.lifecycleStage} · {formatDate(project.createdAt)}

@@ -102,7 +102,10 @@ export default async function ConceptNoteDetailPage({ params }: { params: Promis
       <section className="card">
         <div className="section-head">
           <h2>{note.title}</h2>
-          <Link href="/concept-notes">Back to list</Link>
+          <div className="inline-actions">
+            <Link href={`/concept-notes/${note.id}/export.md`}>Export Markdown</Link>
+            <Link href="/concept-notes">Back to list</Link>
+          </div>
         </div>
         <p className="muted">
           {note.status} · {note.confidenceScore} · {formatDate(note.createdAt)}

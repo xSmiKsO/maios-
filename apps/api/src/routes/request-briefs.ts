@@ -2,6 +2,7 @@ import type { FastifyInstance } from "fastify";
 import { Prisma, prisma } from "@maios/database";
 import { writeAuditLog } from "@maios/security";
 import { idSchema, createRequestBriefSchema, updateRequestBriefSchema } from "@maios/shared";
+import { buildRequestBriefMarkdown } from "./export-markdown.js";
 
 export async function registerRequestBriefRoutes(app: FastifyInstance) {
   app.get("/request-briefs", async (request) => {
@@ -14,6 +15,25 @@ export async function registerRequestBriefRoutes(app: FastifyInstance) {
         project: { select: { id: true, title: true } },
       },
     });
+  });
+
+  app.get("/request-briefs/:id/export.md", async (request, reply) => {
+    const { id } = zParams(request.params);
+    const requestBrief = await prisma.requestBrief.findUnique({
+      where: { id },
+      include: {
+        project: { select: { id: true, title: true } },
+        owner: { select: { id: true, name: true, email: true } },
+      },
+    });
+
+    if (!requestBrief) {
+      return reply.code(404).send({ error: "Request brief not found" });
+    }
+
+    return reply
+      .type("text/markdown; charset=utf-8")
+      .send(buildRequestBriefMarkdown(requestBrief));
   });
 
   app.get("/request-briefs/:id", async (request, reply) => {

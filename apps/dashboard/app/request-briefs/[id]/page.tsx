@@ -126,7 +126,10 @@ export default async function RequestBriefDetailPage({ params }: { params: Promi
       <section className="card">
         <div className="section-head">
           <h2>{brief.title}</h2>
-          <Link href="/request-briefs">Back to list</Link>
+          <div className="inline-actions">
+            <Link href={`/request-briefs/${brief.id}/export.md`}>Export Markdown</Link>
+            <Link href="/request-briefs">Back to list</Link>
+          </div>
         </div>
         <p className="muted">
           {brief.status} · {brief.confidenceScore} · {formatDate(brief.createdAt)}

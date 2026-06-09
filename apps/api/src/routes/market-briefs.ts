@@ -2,6 +2,7 @@ import type { FastifyInstance } from "fastify";
 import { Prisma, prisma } from "@maios/database";
 import { writeAuditLog } from "@maios/security";
 import { createMarketBriefSchema, idSchema, updateMarketBriefSchema } from "@maios/shared";
+import { buildMarketBriefMarkdown } from "./export-markdown.js";
 
 export async function registerMarketBriefRoutes(app: FastifyInstance) {
   app.get("/market-briefs", async (request) => {
@@ -14,6 +15,23 @@ export async function registerMarketBriefRoutes(app: FastifyInstance) {
         project: { select: { id: true, title: true } },
       },
     });
+  });
+
+  app.get("/market-briefs/:id/export.md", async (request, reply) => {
+    const { id } = zParams(request.params);
+    const brief = await prisma.marketBrief.findUnique({
+      where: { id },
+      include: {
+        project: { select: { id: true, title: true } },
+        owner: { select: { id: true, name: true, email: true } },
+      },
+    });
+
+    if (!brief) {
+      return reply.code(404).send({ error: "Market brief not found" });
+    }
+
+    return reply.type("text/markdown; charset=utf-8").send(buildMarketBriefMarkdown(brief));
   });
 
   app.get("/market-briefs/:id", async (request, reply) => {
