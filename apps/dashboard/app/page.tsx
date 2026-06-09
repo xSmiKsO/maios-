@@ -6,6 +6,8 @@ const sections = [
   ["/companies", "Companies"],
   ["/contacts", "Contacts"],
   ["/documents", "Documents"],
+  ["/market-briefs", "PULSE"],
+  ["/concept-notes", "NOVA"],
   ["/tasks", "Tasks"],
   ["/decisions", "Decisions"],
   ["/audit-logs", "Audit Logs"],
@@ -20,7 +22,7 @@ export default function HomePage() {
           <h2>Bootstrap local stable</h2>
           <p className="muted">
             Dashboard minimal pour valider le noyau métier: projets, entreprises, contacts,
-            documents, tâches, décisions et audit logs.
+            documents, market briefs, concept notes, tâches, décisions et audit logs.
           </p>
         </div>
         <div className="pill-column">

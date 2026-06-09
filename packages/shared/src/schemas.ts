@@ -138,8 +138,11 @@ export const createMarketBriefSchema = z.object({
   recommendation: z.string().max(5000).optional(),
   sources: z.array(z.record(z.string(), z.unknown())).optional(),
   confidenceScore: confidenceScoreSchema,
+  status: entityStatusSchema,
   ownerId: z.string().optional(),
 });
+
+export const updateMarketBriefSchema = createMarketBriefSchema.partial();
 
 export const createConceptNoteSchema = z.object({
   projectId: z.string().optional(),
@@ -151,8 +154,11 @@ export const createConceptNoteSchema = z.object({
   mediaFit: z.array(z.record(z.string(), z.unknown())).optional(),
   hypotheses: z.array(z.record(z.string(), z.unknown())).optional(),
   confidenceScore: confidenceScoreSchema,
+  status: entityStatusSchema,
   ownerId: z.string().optional(),
 });
+
+export const updateConceptNoteSchema = createConceptNoteSchema.partial();
 
 export type CreateProjectInput = z.infer<typeof createProjectSchema>;
 export type UpdateProjectInput = z.infer<typeof updateProjectSchema>;
@@ -167,4 +173,6 @@ export type UpdateDecisionInput = z.infer<typeof updateDecisionSchema>;
 export type CreateDocumentInput = z.infer<typeof createDocumentSchema>;
 export type UpdateDocumentInput = z.infer<typeof updateDocumentSchema>;
 export type CreateMarketBriefInput = z.infer<typeof createMarketBriefSchema>;
+export type UpdateMarketBriefInput = z.infer<typeof updateMarketBriefSchema>;
 export type CreateConceptNoteInput = z.infer<typeof createConceptNoteSchema>;
+export type UpdateConceptNoteInput = z.infer<typeof updateConceptNoteSchema>;

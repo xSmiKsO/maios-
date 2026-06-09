@@ -7,6 +7,8 @@ const navItems = [
   ["/companies", "Companies"],
   ["/contacts", "Contacts"],
   ["/documents", "Documents"],
+  ["/market-briefs", "PULSE"],
+  ["/concept-notes", "NOVA"],
   ["/tasks", "Tasks"],
   ["/decisions", "Decisions"],
   ["/audit-logs", "Audit Logs"],
