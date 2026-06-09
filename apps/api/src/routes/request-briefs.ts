@@ -4,10 +4,12 @@ import { writeAuditLog } from "@maios/security";
 import { idSchema, createRequestBriefSchema, updateRequestBriefSchema } from "@maios/shared";
 
 export async function registerRequestBriefRoutes(app: FastifyInstance) {
-  app.get("/request-briefs", async () => {
+  app.get("/request-briefs", async (request) => {
+    const query = request.query as { projectId?: string } | undefined;
     return prisma.requestBrief.findMany({
       take: 50,
       orderBy: { createdAt: "desc" },
+      where: query?.projectId ? { projectId: query.projectId } : undefined,
       include: {
         project: { select: { id: true, title: true } },
       },

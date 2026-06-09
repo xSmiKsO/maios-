@@ -4,10 +4,12 @@ import { writeAuditLog } from "@maios/security";
 import { createConceptNoteSchema, idSchema, updateConceptNoteSchema } from "@maios/shared";
 
 export async function registerConceptNoteRoutes(app: FastifyInstance) {
-  app.get("/concept-notes", async () => {
+  app.get("/concept-notes", async (request) => {
+    const query = request.query as { projectId?: string } | undefined;
     return prisma.conceptNote.findMany({
       take: 50,
       orderBy: { createdAt: "desc" },
+      where: query?.projectId ? { projectId: query.projectId } : undefined,
       include: {
         project: { select: { id: true, title: true } },
       },

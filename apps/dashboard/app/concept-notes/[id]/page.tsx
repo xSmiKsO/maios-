@@ -108,7 +108,10 @@ export default async function ConceptNoteDetailPage({ params }: { params: Promis
           {note.status} · {note.confidenceScore} · {formatDate(note.createdAt)}
         </p>
         <dl className="stack">
-          <div><dt>Project</dt><dd>{note.project?.title ?? "-"}</dd></div>
+          <div>
+            <dt>Project</dt>
+            <dd>{note.project ? <Link href={`/projects/${note.project.id}`}>{note.project.title}</Link> : "-"}</dd>
+          </div>
           <div><dt>Concept</dt><dd>{note.concept}</dd></div>
           <div><dt>Personas</dt><dd><pre>{formatJson(note.personas)}</pre></dd></div>
           <div><dt>Storytelling</dt><dd>{note.storytelling ?? "-"}</dd></div>

@@ -71,3 +71,4 @@ Documents V0 are metadata records only. File upload, parsing, object storage and
 The V0 seed includes at least one Document so the Documents flow is visible from day one.
 PULSE/NOVA V0 are structured strategic records only. AI generation, agents, scraping and advanced research workflows are intentionally out of scope for this phase.
 Intake V0 is the entry layer before PULSE/NOVA. RequestBrief represents the need before market analysis or concept design.
+Projects can be used as the linking layer between RequestBriefs, MarketBriefs and ConceptNotes.

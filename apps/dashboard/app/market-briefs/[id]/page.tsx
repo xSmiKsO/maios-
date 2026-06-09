@@ -108,7 +108,10 @@ export default async function MarketBriefDetailPage({ params }: { params: Promis
           {brief.market} · {brief.status} · {brief.confidenceScore} · {formatDate(brief.createdAt)}
         </p>
         <dl className="stack">
-          <div><dt>Project</dt><dd>{brief.project?.title ?? "-"}</dd></div>
+          <div>
+            <dt>Project</dt>
+            <dd>{brief.project ? <Link href={`/projects/${brief.project.id}`}>{brief.project.title}</Link> : "-"}</dd>
+          </div>
           <div><dt>Opportunity score</dt><dd>{brief.opportunityScore}</dd></div>
           <div><dt>Recommendation</dt><dd>{brief.recommendation ?? "-"}</dd></div>
           <div><dt>PESTEL</dt><dd><pre>{formatJson(brief.pestel)}</pre></dd></div>

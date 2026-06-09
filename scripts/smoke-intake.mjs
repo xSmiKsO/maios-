@@ -114,6 +114,14 @@ async function main() {
     "POST /request-briefs",
   ).then((response) => response.json());
 
+  const filteredRequestBriefs = await assertOk(
+    await fetch(`${baseUrl}/request-briefs?projectId=${encodeURIComponent(project.id)}`),
+    "GET /request-briefs?projectId",
+  ).then((response) => response.json());
+  if (!filteredRequestBriefs.some((item) => item.id === requestBrief.id)) {
+    throw new Error("Filtered request briefs did not include the created request brief");
+  }
+
   const fetched = await assertOk(
     await fetch(`${baseUrl}/request-briefs/${requestBrief.id}`),
     "GET /request-briefs/:id",
