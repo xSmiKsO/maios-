@@ -49,6 +49,7 @@ check_min_count "Project" 1
 check_min_count "Company" 1
 check_min_count "Contact" 1
 check_min_count "Document" 1
+check_min_count "RequestBrief" 1
 check_min_count "MarketBrief" 1
 check_min_count "ConceptNote" 1
 check_min_count "Task" 1

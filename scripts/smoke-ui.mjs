@@ -5,6 +5,7 @@ const paths = [
   "/companies",
   "/contacts",
   "/documents",
+  "/request-briefs",
   "/market-briefs",
   "/concept-notes",
   "/tasks",

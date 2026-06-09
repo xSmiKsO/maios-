@@ -12,6 +12,7 @@
     "smoke:api": "node scripts/smoke-api.mjs",
     "smoke:audit": "node scripts/smoke-audit.mjs",
     "smoke:documents": "node scripts/smoke-documents.mjs",
+    "smoke:intake": "node scripts/smoke-intake.mjs",
     "smoke:pulse-nova": "node scripts/smoke-pulse-nova.mjs",
     "smoke:ui": "node scripts/smoke-ui.mjs",
     "db:generate": "dotenv -e .env -- pnpm --filter @maios/database db:generate",

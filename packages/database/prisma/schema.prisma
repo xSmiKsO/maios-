@@ -91,6 +91,7 @@ enum AuditObjectType {
   DECISION
   MARKET_BRIEF
   CONCEPT_NOTE
+  REQUEST_BRIEF
   AI_TRACE
 }
 
@@ -111,6 +112,7 @@ model User {
   auditLogs         AuditLog[]    @relation("AuditActor")
   marketBriefs      MarketBrief[] @relation("MarketBriefOwner")
   conceptNotes      ConceptNote[] @relation("ConceptNoteOwner")
+  requestBriefs     RequestBrief[] @relation("RequestBriefOwner")
 }
 
 model Project {
@@ -138,6 +140,7 @@ model Project {
   decisions     Decision[]
   marketBriefs  MarketBrief[]
   conceptNotes  ConceptNote[]
+  requestBriefs RequestBrief[]
   auditLogs     AuditLog[]
 
   @@index([status])
@@ -359,6 +362,37 @@ model ConceptNote {
   updatedAt        DateTime     @updatedAt
 
   @@index([projectId])
+}
+
+model RequestBrief {
+  id                String       @id @default(cuid())
+  projectId         String?
+  project           Project?     @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  title             String
+  requestType       String?
+  clientType        String?
+  industry          String?
+  geography         String?
+  objective         String?
+  targetAudience    String?
+  initialIdea       String?
+  clarifiedNeed     String?
+  expectedDeliverables Json?
+  constraints       Json?
+  assumptions       Json?
+  budgetRange       String?
+  timeline          String?
+  source            String?
+  status            EntityStatus @default(NEEDS_REVIEW)
+  confidenceScore   Int          @default(50)
+  ownerId           String?
+  owner             User?        @relation("RequestBriefOwner", fields: [ownerId], references: [id], onDelete: SetNull)
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+
+  @@index([projectId])
+  @@index([status])
+  @@index([ownerId])
 }
 
 model AuditLog {

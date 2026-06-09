@@ -13,6 +13,7 @@ pnpm db:seed
 pnpm dev
 pnpm check:local
 pnpm smoke:ui
+pnpm smoke:intake
 pnpm smoke:pulse-nova
 pnpm smoke:audit
 pnpm smoke:documents
@@ -59,6 +60,7 @@ In restricted sandboxes, smoke:audit, smoke:documents or smoke:ui may report EPE
 - Decisions: `http://localhost:3001/decisions`
 - Audit Logs: `http://localhost:3001/audit-logs`
 - Documents: `http://localhost:3001/documents`
+- Request Briefs: `http://localhost:3001/request-briefs`
 - Market Briefs: `http://localhost:3001/market-briefs`
 - Concept Notes: `http://localhost:3001/concept-notes`
 
@@ -68,3 +70,4 @@ Audit Logs are visible in the dashboard to keep MAIOS V0 traceable.
 Documents V0 are metadata records only. File upload, parsing, object storage and OCR are intentionally out of scope for this phase.
 The V0 seed includes at least one Document so the Documents flow is visible from day one.
 PULSE/NOVA V0 are structured strategic records only. AI generation, agents, scraping and advanced research workflows are intentionally out of scope for this phase.
+Intake V0 is the entry layer before PULSE/NOVA. RequestBrief represents the need before market analysis or concept design.
