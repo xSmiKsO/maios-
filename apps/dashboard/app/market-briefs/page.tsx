@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ResourceForm } from "../../components/resource-form";
+import { ListFilters } from "../../components/list-filters";
 import { apiBaseUrl, fetchJson } from "../../lib/api";
+import { buildQueryString, readSearchParam, resolveSearchParams, type SearchParams } from "../../lib/search-params";
 import { entityStatuses } from "@maios/shared";
 
 type MarketBrief = {
@@ -15,8 +17,14 @@ type MarketBrief = {
 
 type ProjectOption = { id: string; title: string };
 
-export default async function MarketBriefsPage() {
-  const [briefsResult, projectsResult] = await Promise.all([loadMarketBriefs(), loadProjects()]);
+export default async function MarketBriefsPage({ searchParams }: { searchParams?: SearchParams }) {
+  const filters = await resolveSearchParams(searchParams);
+  const q = readSearchParam(filters, "q");
+  const status = readSearchParam(filters, "status");
+  const projectId = readSearchParam(filters, "projectId");
+  const limit = readSearchParam(filters, "limit");
+
+  const [briefsResult, projectsResult] = await Promise.all([loadMarketBriefs({ q, status, projectId, limit }), loadProjects()]);
 
   return (
     <main className="stack">
@@ -52,6 +60,8 @@ export default async function MarketBriefsPage() {
         }}
       />
 
+      <ListFilters q={q} status={status} projectId={projectId} includeProjectFilter projectOptions={projectsResult.items} />
+
       <section className="card">
         <div className="section-head">
           <h2>PULSE Market Briefs</h2>
@@ -75,9 +85,12 @@ export default async function MarketBriefsPage() {
   );
 }
 
-async function loadMarketBriefs() {
+async function loadMarketBriefs(filters: { q?: string; status?: string; projectId?: string; limit?: string }) {
   try {
-    return { items: await fetchJson<MarketBrief[]>("/market-briefs"), error: null as string | null };
+    return {
+      items: await fetchJson<MarketBrief[]>(`/market-briefs${buildQueryString(filters)}`),
+      error: null as string | null,
+    };
   } catch {
     return { items: [] as MarketBrief[], error: "Failed to load market briefs." };
   }

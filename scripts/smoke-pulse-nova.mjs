@@ -118,6 +118,22 @@ async function main() {
     throw new Error("Filtered market briefs did not include the created market brief");
   }
 
+  const searchedMarketBriefs = await assertOk(
+    await fetch(`${baseUrl}/market-briefs?q=${encodeURIComponent("Smoke Market Brief")}`),
+    "GET /market-briefs?q",
+  ).then((response) => response.json());
+  if (!searchedMarketBriefs.some((item) => item.id === marketBrief.id)) {
+    throw new Error("Search market briefs did not include the created market brief");
+  }
+
+  const statusMarketBriefs = await assertOk(
+    await fetch(`${baseUrl}/market-briefs?status=ACTIVE`),
+    "GET /market-briefs?status",
+  ).then((response) => response.json());
+  if (!statusMarketBriefs.some((item) => item.id === marketBrief.id)) {
+    throw new Error("Status market briefs did not include the created market brief");
+  }
+
   const fetchedMarketBrief = await assertOk(
     await fetch(`${baseUrl}/market-briefs/${marketBrief.id}`),
     "GET /market-briefs/:id",
@@ -176,6 +192,22 @@ async function main() {
   ).then((response) => response.json());
   if (!filteredConceptNotes.some((item) => item.id === conceptNote.id)) {
     throw new Error("Filtered concept notes did not include the created concept note");
+  }
+
+  const searchedConceptNotes = await assertOk(
+    await fetch(`${baseUrl}/concept-notes?q=${encodeURIComponent("Smoke Concept Note")}`),
+    "GET /concept-notes?q",
+  ).then((response) => response.json());
+  if (!searchedConceptNotes.some((item) => item.id === conceptNote.id)) {
+    throw new Error("Search concept notes did not include the created concept note");
+  }
+
+  const statusConceptNotes = await assertOk(
+    await fetch(`${baseUrl}/concept-notes?status=ACTIVE`),
+    "GET /concept-notes?status",
+  ).then((response) => response.json());
+  if (!statusConceptNotes.some((item) => item.id === conceptNote.id)) {
+    throw new Error("Status concept notes did not include the created concept note");
   }
 
   const fetchedConceptNote = await assertOk(

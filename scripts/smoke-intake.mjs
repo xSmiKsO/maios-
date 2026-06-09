@@ -122,6 +122,22 @@ async function main() {
     throw new Error("Filtered request briefs did not include the created request brief");
   }
 
+  const searchedRequestBriefs = await assertOk(
+    await fetch(`${baseUrl}/request-briefs?q=${encodeURIComponent("Smoke Request Brief")}`),
+    "GET /request-briefs?q",
+  ).then((response) => response.json());
+  if (!searchedRequestBriefs.some((item) => item.id === requestBrief.id)) {
+    throw new Error("Search request briefs did not include the created request brief");
+  }
+
+  const statusRequestBriefs = await assertOk(
+    await fetch(`${baseUrl}/request-briefs?status=NEEDS_REVIEW`),
+    "GET /request-briefs?status",
+  ).then((response) => response.json());
+  if (!statusRequestBriefs.some((item) => item.id === requestBrief.id)) {
+    throw new Error("Status request briefs did not include the created request brief");
+  }
+
   const fetched = await assertOk(
     await fetch(`${baseUrl}/request-briefs/${requestBrief.id}`),
     "GET /request-briefs/:id",

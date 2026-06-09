@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { ResourceForm } from "../../components/resource-form";
+import { ListFilters } from "../../components/list-filters";
 import { fetchJson } from "../../lib/api";
 import { apiBaseUrl } from "../../lib/api";
+import { buildQueryString, readSearchParam, resolveSearchParams, type SearchParams } from "../../lib/search-params";
 
 type Project = {
   id: string;
@@ -12,8 +14,13 @@ type Project = {
   nextAction?: string | null;
 };
 
-export default async function ProjectsPage() {
-  const result = await loadProjects();
+export default async function ProjectsPage({ searchParams }: { searchParams?: SearchParams }) {
+  const filters = await resolveSearchParams(searchParams);
+  const q = readSearchParam(filters, "q");
+  const status = readSearchParam(filters, "status");
+  const limit = readSearchParam(filters, "limit");
+
+  const result = await loadProjects({ q, status, limit });
 
   return (
     <main className="stack">
@@ -31,6 +38,8 @@ export default async function ProjectsPage() {
           { name: "nextAction", label: "Next action", type: "text" },
         ]}
       />
+
+      <ListFilters q={q} status={status} />
 
       <section className="card">
         <div className="section-head">
@@ -55,9 +64,9 @@ export default async function ProjectsPage() {
   );
 }
 
-async function loadProjects() {
+async function loadProjects(filters: { q?: string; status?: string; limit?: string }) {
   try {
-    return { items: await fetchJson<Project[]>("/projects"), error: null as string | null };
+    return { items: await fetchJson<Project[]>(`/projects${buildQueryString(filters)}`), error: null as string | null };
   } catch {
     return { items: [] as Project[], error: "Failed to load projects." };
   }

@@ -75,3 +75,4 @@ PULSE/NOVA V0 are structured strategic records only. AI generation, agents, scra
 Intake V0 is the entry layer before PULSE/NOVA. RequestBrief represents the need before market analysis or concept design.
 Projects can be used as the linking layer between RequestBriefs, MarketBriefs and ConceptNotes.
 Markdown exports provide controlled, non-AI deliverables for RequestBriefs, MarketBriefs, ConceptNotes and Projects.
+List pages support simple search and status filters for operational navigation.

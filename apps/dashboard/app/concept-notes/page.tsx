@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ResourceForm } from "../../components/resource-form";
+import { ListFilters } from "../../components/list-filters";
 import { apiBaseUrl, fetchJson } from "../../lib/api";
+import { buildQueryString, readSearchParam, resolveSearchParams, type SearchParams } from "../../lib/search-params";
 import { entityStatuses } from "@maios/shared";
 
 type ConceptNote = {
@@ -15,8 +17,14 @@ type ConceptNote = {
 
 type ProjectOption = { id: string; title: string };
 
-export default async function ConceptNotesPage() {
-  const [notesResult, projectsResult] = await Promise.all([loadConceptNotes(), loadProjects()]);
+export default async function ConceptNotesPage({ searchParams }: { searchParams?: SearchParams }) {
+  const filters = await resolveSearchParams(searchParams);
+  const q = readSearchParam(filters, "q");
+  const status = readSearchParam(filters, "status");
+  const projectId = readSearchParam(filters, "projectId");
+  const limit = readSearchParam(filters, "limit");
+
+  const [notesResult, projectsResult] = await Promise.all([loadConceptNotes({ q, status, projectId, limit }), loadProjects()]);
 
   return (
     <main className="stack">
@@ -53,6 +61,8 @@ export default async function ConceptNotesPage() {
         }}
       />
 
+      <ListFilters q={q} status={status} projectId={projectId} includeProjectFilter projectOptions={projectsResult.items} />
+
       <section className="card">
         <div className="section-head">
           <h2>NOVA Concept Notes</h2>
@@ -76,9 +86,12 @@ export default async function ConceptNotesPage() {
   );
 }
 
-async function loadConceptNotes() {
+async function loadConceptNotes(filters: { q?: string; status?: string; projectId?: string; limit?: string }) {
   try {
-    return { items: await fetchJson<ConceptNote[]>("/concept-notes"), error: null as string | null };
+    return {
+      items: await fetchJson<ConceptNote[]>(`/concept-notes${buildQueryString(filters)}`),
+      error: null as string | null,
+    };
   } catch {
     return { items: [] as ConceptNote[], error: "Failed to load concept notes." };
   }

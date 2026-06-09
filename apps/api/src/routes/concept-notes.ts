@@ -3,14 +3,16 @@ import { Prisma, prisma } from "@maios/database";
 import { writeAuditLog } from "@maios/security";
 import { createConceptNoteSchema, idSchema, updateConceptNoteSchema } from "@maios/shared";
 import { buildConceptNoteMarkdown } from "./export-markdown.js";
+import { parseListQuery } from "./list-query.js";
 
 export async function registerConceptNoteRoutes(app: FastifyInstance) {
   app.get("/concept-notes", async (request) => {
-    const query = request.query as { projectId?: string } | undefined;
+    const query = parseListQuery(request.query);
+    const where = buildWhere(query);
     return prisma.conceptNote.findMany({
-      take: 50,
+      take: query.limit,
       orderBy: { createdAt: "desc" },
-      where: query?.projectId ? { projectId: query.projectId } : undefined,
+      where,
       include: {
         project: { select: { id: true, title: true } },
       },
@@ -143,4 +145,29 @@ function zParams(params: unknown) {
 
 function toJsonValue(value: unknown): Prisma.InputJsonValue {
   return JSON.parse(JSON.stringify(value)) as Prisma.InputJsonValue;
+}
+
+function buildWhere(query: ReturnType<typeof parseListQuery>) {
+  const conditions = [];
+
+  if (query.projectId) {
+    conditions.push({ projectId: query.projectId });
+  }
+
+  if (query.status) {
+    conditions.push({ status: query.status });
+  }
+
+  if (query.q) {
+    conditions.push({
+      OR: [
+        { title: { contains: query.q, mode: Prisma.QueryMode.insensitive } },
+        { concept: { contains: query.q, mode: Prisma.QueryMode.insensitive } },
+        { storytelling: { contains: query.q, mode: Prisma.QueryMode.insensitive } },
+        { project: { is: { title: { contains: query.q, mode: Prisma.QueryMode.insensitive } } } },
+      ],
+    });
+  }
+
+  return conditions.length ? { AND: conditions } : undefined;
 }
