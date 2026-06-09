@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { ResourceForm } from "../../components/resource-form";
 import { ListFilters } from "../../components/list-filters";
+import { StatusBadge } from "../../components/status-badge";
 import { apiBaseUrl, fetchJson } from "../../lib/api";
+import { formatDateTime } from "../../lib/format";
 import { buildQueryString, readSearchParam, resolveSearchParams, type SearchParams } from "../../lib/search-params";
 import { entityStatuses } from "@maios/shared";
 
@@ -83,7 +85,7 @@ export default async function RequestBriefsPage({ searchParams }: { searchParams
             <Link key={brief.id} href={`/request-briefs/${brief.id}`} className="item item-link">
               <strong>{brief.title}</strong>
               <p className="muted">
-                {brief.requestType ?? "-"} · {brief.status} · {brief.confidenceScore} · {formatDate(brief.createdAt)}
+                {brief.requestType ?? "-"} · <StatusBadge status={brief.status} /> · {brief.confidenceScore} · {formatDateTime(brief.createdAt)}
               </p>
               <p className="muted">
                 {brief.clientType ?? "-"} · {brief.project?.title ?? "-"}
@@ -113,8 +115,4 @@ async function loadProjects() {
   } catch {
     return { items: [] as ProjectOption[], error: "Failed to load projects." };
   }
-}
-
-function formatDate(value: string) {
-  return new Date(value).toLocaleString();
 }

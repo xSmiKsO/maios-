@@ -2,7 +2,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DeleteButton } from "../../../components/delete-button";
 import { ResourceForm } from "../../../components/resource-form";
+import { StatusBadge } from "../../../components/status-badge";
 import { apiBaseUrl, fetchJson } from "../../../lib/api";
+import { formatDateTime } from "../../../lib/format";
 import { documentTypes, entityStatuses, lifecycleStages } from "@maios/shared";
 
 type DocumentRecord = {
@@ -132,10 +134,13 @@ export default async function DocumentDetailPage({ params }: { params: Promise<{
       <section className="card">
         <div className="section-head">
           <h2>{document.title}</h2>
-          <Link href="/documents">Back to list</Link>
+          <div className="inline-actions">
+            <Link href={`/documents/${document.id}/export.md`}>Export Markdown</Link>
+            <Link href="/documents">Back to list</Link>
+          </div>
         </div>
         <p className="muted">
-          {document.type} · {document.status} · {document.lifecycleStage} · {formatDate(document.createdAt)}
+          {document.type} · <StatusBadge status={document.status} /> · {document.lifecycleStage} · {formatDateTime(document.createdAt)}
         </p>
         <dl className="stack">
           <div><dt>URL</dt><dd>{document.url ?? "-"}</dd></div>
@@ -147,8 +152,8 @@ export default async function DocumentDetailPage({ params }: { params: Promise<{
           <div><dt>Project</dt><dd>{document.project?.title ?? "-"}</dd></div>
           <div><dt>Company</dt><dd>{document.company?.name ?? "-"}</dd></div>
           <div><dt>Metadata</dt><dd><pre>{formatJson(document.metadata)}</pre></dd></div>
-          <div><dt>Updated at</dt><dd>{formatDate(document.updatedAt)}</dd></div>
-          <div><dt>Archived at</dt><dd>{document.archivedAt ? formatDate(document.archivedAt) : "-"}</dd></div>
+          <div><dt>Updated at</dt><dd>{formatDateTime(document.updatedAt)}</dd></div>
+          <div><dt>Archived at</dt><dd>{formatDateTime(document.archivedAt)}</dd></div>
         </dl>
       </section>
     </main>
@@ -190,10 +195,6 @@ function withCurrentCompany(items: CompanyOption[], company?: { id: string; name
   if (!company) return items;
   if (items.some((item) => item.id === company.id)) return items;
   return [company, ...items];
-}
-
-function formatDate(value: string) {
-  return new Date(value).toLocaleString();
 }
 
 function formatJson(value: unknown) {

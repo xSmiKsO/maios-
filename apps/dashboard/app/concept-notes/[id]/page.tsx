@@ -2,7 +2,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DeleteButton } from "../../../components/delete-button";
 import { ResourceForm } from "../../../components/resource-form";
+import { StatusBadge } from "../../../components/status-badge";
 import { apiBaseUrl, fetchJson } from "../../../lib/api";
+import { formatDateTime } from "../../../lib/format";
 import { entityStatuses } from "@maios/shared";
 
 type ConceptNote = {
@@ -108,7 +110,7 @@ export default async function ConceptNoteDetailPage({ params }: { params: Promis
           </div>
         </div>
         <p className="muted">
-          {note.status} · {note.confidenceScore} · {formatDate(note.createdAt)}
+          <StatusBadge status={note.status} /> · {note.confidenceScore} · {formatDateTime(note.createdAt)}
         </p>
         <dl className="stack">
           <div>
@@ -121,7 +123,7 @@ export default async function ConceptNoteDetailPage({ params }: { params: Promis
           <div><dt>Sponsor fit</dt><dd><pre>{formatJson(note.sponsorFit)}</pre></dd></div>
           <div><dt>Media fit</dt><dd><pre>{formatJson(note.mediaFit)}</pre></dd></div>
           <div><dt>Hypotheses</dt><dd><pre>{formatJson(note.hypotheses)}</pre></dd></div>
-          <div><dt>Updated at</dt><dd>{formatDate(note.updatedAt)}</dd></div>
+          <div><dt>Updated at</dt><dd>{formatDateTime(note.updatedAt)}</dd></div>
         </dl>
       </section>
     </main>
@@ -149,10 +151,6 @@ function withCurrentProject(items: ProjectOption[], project?: { id: string; titl
   if (!project) return items;
   if (items.some((item) => item.id === project.id)) return items;
   return [project, ...items];
-}
-
-function formatDate(value: string) {
-  return new Date(value).toLocaleString();
 }
 
 function formatJson(value: unknown) {
