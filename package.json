@@ -1,0 +1,33 @@
+{
+  "name": "maios-v0-starter",
+  "private": true,
+  "packageManager": "pnpm@10.0.0",
+  "scripts": {
+    "dev": "dotenv -e .env -- pnpm -r --parallel dev",
+    "build": "pnpm -r build",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
+    "check:local": "bash scripts/check-local.sh",
+    "smoke": "pnpm check:local",
+    "smoke:api": "node scripts/smoke-api.mjs",
+    "smoke:audit": "node scripts/smoke-audit.mjs",
+    "smoke:documents": "node scripts/smoke-documents.mjs",
+    "smoke:ui": "node scripts/smoke-ui.mjs",
+    "db:generate": "dotenv -e .env -- pnpm --filter @maios/database db:generate",
+    "db:migrate": "dotenv -e .env -- pnpm --filter @maios/database db:migrate",
+    "db:studio": "dotenv -e .env -- pnpm --filter @maios/database db:studio",
+    "db:seed": "dotenv -e .env -- pnpm --filter @maios/database db:seed",
+    "dev:api": "dotenv -e .env -- pnpm --filter @maios/api dev",
+    "dev:dashboard": "dotenv -e .env -- pnpm --filter @maios/dashboard dev",
+    "dev:worker": "dotenv -e .env -- pnpm --filter @maios/worker dev",
+    "db:push": "dotenv -e .env -- pnpm --filter @maios/database db:push"
+  },
+  "devDependencies": {
+    "@types/node": "latest",
+    "eslint": "latest",
+    "prettier": "latest",
+    "tsx": "latest",
+    "typescript": "latest",
+    "dotenv-cli": "latest"
+  }
+}

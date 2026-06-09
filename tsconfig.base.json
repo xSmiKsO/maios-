@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022"],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "noUncheckedIndexedAccess": true,
+    "ignoreDeprecations": "6.0",
+    "baseUrl": ".",
+    "paths": {
+      "@maios/database": ["packages/database/src/index.ts"],
+      "@maios/shared": ["packages/shared/src/index.ts"],
+      "@maios/ai": ["packages/ai/src/index.ts"],
+      "@maios/security": ["packages/security/src/index.ts"]
+    }
+  }
+}

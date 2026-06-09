@@ -1,0 +1,384 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  shadowDatabaseUrl = env("SHADOW_DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN
+  MANAGER
+  OPERATOR
+  VIEWER
+}
+
+enum ProjectKind {
+  EVENT
+  MARKET_RESEARCH
+  BUSINESS_DEVELOPMENT
+  MEDIA_CAMPAIGN
+  TOURISM_DELEGATION
+  INTERNAL
+}
+
+enum LifecycleStage {
+  DISCOVERED
+  QUALIFIED
+  VALIDATED
+  CONTACT_READY
+  IN_DISCUSSION
+  PROPOSAL_SENT
+  NEGOTIATION
+  WON
+  LOST
+  ARCHIVED
+}
+
+enum EntityStatus {
+  ACTIVE
+  WAITING
+  BLOCKED
+  NEEDS_REVIEW
+  DUPLICATE
+  INVALID
+  ARCHIVED
+}
+
+enum DocumentType {
+  PDF
+  CSV
+  IMAGE
+  CONTRACT
+  BRIEF
+  PRESS
+  IMPORT
+  AI_OUTPUT
+  OTHER
+}
+
+enum TaskState {
+  TODO
+  IN_PROGRESS
+  DONE
+  CANCELLED
+}
+
+enum TaskPriority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+enum DecisionStatus {
+  PROPOSED
+  APPROVED
+  REJECTED
+  REPLACED
+}
+
+enum AuditObjectType {
+  USER
+  PROJECT
+  EVENT_EDITION
+  COMPANY
+  CONTACT
+  DOCUMENT
+  TASK
+  DECISION
+  MARKET_BRIEF
+  CONCEPT_NOTE
+  AI_TRACE
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  role      UserRole @default(OPERATOR)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  ownedProjects     Project[]     @relation("ProjectOwner")
+  ownedCompanies    Company[]     @relation("CompanyOwner")
+  ownedContacts     Contact[]     @relation("ContactOwner")
+  ownedDocuments    Document[]    @relation("DocumentOwner")
+  assignedTasks     Task[]        @relation("TaskOwner")
+  decisions         Decision[]    @relation("DecisionOwner")
+  auditLogs         AuditLog[]    @relation("AuditActor")
+  marketBriefs      MarketBrief[] @relation("MarketBriefOwner")
+  conceptNotes      ConceptNote[] @relation("ConceptNoteOwner")
+}
+
+model Project {
+  id              String         @id @default(cuid())
+  title           String
+  kind            ProjectKind    @default(EVENT)
+  description     String?
+  source          String?
+  status          EntityStatus   @default(ACTIVE)
+  lifecycleStage  LifecycleStage @default(DISCOVERED)
+  confidenceScore Int            @default(50)
+  nextAction      String?
+  startsAt        DateTime?
+  endsAt          DateTime?
+  ownerId         String?
+  owner           User?          @relation("ProjectOwner", fields: [ownerId], references: [id], onDelete: SetNull)
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  archivedAt      DateTime?
+
+  eventEditions EventEdition[]
+  companies     ProjectCompany[]
+  documents     Document[]
+  tasks         Task[]
+  decisions     Decision[]
+  marketBriefs  MarketBrief[]
+  conceptNotes  ConceptNote[]
+  auditLogs     AuditLog[]
+
+  @@index([status])
+  @@index([lifecycleStage])
+  @@index([ownerId])
+}
+
+model EventEdition {
+  id                 String   @id @default(cuid())
+  projectId          String
+  project            Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  title              String
+  venue              String?
+  city               String?
+  country            String?
+  startsAt           DateTime?
+  endsAt             DateTime?
+  expectedVisitors   Int?
+  expectedExhibitors Int?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  @@index([projectId])
+}
+
+model Company {
+  id              String         @id @default(cuid())
+  name            String
+  website         String?
+  country         String?
+  city            String?
+  sector          String?
+  description     String?
+  source          String?
+  status          EntityStatus   @default(ACTIVE)
+  lifecycleStage  LifecycleStage @default(DISCOVERED)
+  confidenceScore Int            @default(50)
+  relevanceScore  Int            @default(50)
+  nextAction      String?
+  ownerId         String?
+  owner           User?          @relation("CompanyOwner", fields: [ownerId], references: [id], onDelete: SetNull)
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  archivedAt      DateTime?
+
+  contacts  Contact[]
+  projects  ProjectCompany[]
+  documents Document[]
+  tasks     Task[]
+  auditLogs AuditLog[]
+
+  @@index([name])
+  @@index([country])
+  @@index([sector])
+  @@index([status])
+  @@index([lifecycleStage])
+}
+
+model ProjectCompany {
+  id        String   @id @default(cuid())
+  projectId String
+  companyId String
+  role      String?
+  fitScore  Int      @default(50)
+  notes     String?
+  createdAt DateTime @default(now())
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@unique([projectId, companyId])
+  @@index([companyId])
+}
+
+model Contact {
+  id              String         @id @default(cuid())
+  companyId       String?
+  company         Company?       @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  firstName       String?
+  lastName        String?
+  fullName        String
+  email           String?
+  phone           String?
+  jobTitle        String?
+  linkedinUrl     String?
+  source          String?
+  status          EntityStatus   @default(ACTIVE)
+  lifecycleStage  LifecycleStage @default(DISCOVERED)
+  confidenceScore Int            @default(50)
+  nextAction      String?
+  ownerId         String?
+  owner           User?          @relation("ContactOwner", fields: [ownerId], references: [id], onDelete: SetNull)
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  archivedAt      DateTime?
+
+  tasks Task[]
+
+  @@index([companyId])
+  @@index([email])
+  @@index([fullName])
+  @@index([status])
+}
+
+model Document {
+  id              String         @id @default(cuid())
+  title           String
+  type            DocumentType   @default(OTHER)
+  url             String?
+  storageKey      String?
+  mimeType        String?
+  checksum        String?
+  source          String?
+  status          EntityStatus   @default(ACTIVE)
+  lifecycleStage  LifecycleStage @default(DISCOVERED)
+  confidenceScore Int            @default(50)
+  ownerId         String?
+  owner           User?          @relation("DocumentOwner", fields: [ownerId], references: [id], onDelete: SetNull)
+  projectId       String?
+  project         Project?       @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  companyId       String?
+  company         Company?       @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  metadata        Json?
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  archivedAt      DateTime?
+
+  @@index([projectId])
+  @@index([companyId])
+  @@index([type])
+}
+
+model Task {
+  id             String       @id @default(cuid())
+  title          String
+  description    String?
+  state          TaskState    @default(TODO)
+  priority       TaskPriority @default(MEDIUM)
+  dueDate        DateTime?
+  source         String?
+  status         EntityStatus @default(ACTIVE)
+  lifecycleStage LifecycleStage @default(DISCOVERED)
+  ownerId        String?
+  owner          User?        @relation("TaskOwner", fields: [ownerId], references: [id], onDelete: SetNull)
+  projectId      String?
+  project        Project?     @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  companyId      String?
+  company        Company?     @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  contactId      String?
+  contact        Contact?     @relation(fields: [contactId], references: [id], onDelete: SetNull)
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  completedAt    DateTime?
+
+  @@index([state])
+  @@index([priority])
+  @@index([dueDate])
+  @@index([ownerId])
+  @@index([projectId])
+}
+
+model Decision {
+  id        String         @id @default(cuid())
+  title     String
+  context   String?
+  decision  String
+  rationale String?
+  status    DecisionStatus @default(PROPOSED)
+  source    String?
+  ownerId   String?
+  owner     User?          @relation("DecisionOwner", fields: [ownerId], references: [id], onDelete: SetNull)
+  projectId String?
+  project   Project?       @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+
+  @@index([projectId])
+  @@index([status])
+}
+
+model MarketBrief {
+  id               String       @id @default(cuid())
+  projectId         String?
+  project           Project?     @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  title             String
+  market            String
+  pestel            Json
+  keyTrends         Json
+  opportunityScore  Int          @default(50)
+  recommendation    String?
+  sources           Json?
+  confidenceScore   Int          @default(50)
+  status            EntityStatus @default(NEEDS_REVIEW)
+  ownerId           String?
+  owner             User?        @relation("MarketBriefOwner", fields: [ownerId], references: [id], onDelete: SetNull)
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+
+  @@index([projectId])
+  @@index([market])
+}
+
+model ConceptNote {
+  id              String       @id @default(cuid())
+  projectId        String?
+  project          Project?     @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  title            String
+  concept          String
+  personas         Json?
+  storytelling     String?
+  sponsorFit       Json?
+  mediaFit         Json?
+  hypotheses       Json?
+  confidenceScore  Int          @default(50)
+  status           EntityStatus @default(NEEDS_REVIEW)
+  ownerId          String?
+  owner            User?        @relation("ConceptNoteOwner", fields: [ownerId], references: [id], onDelete: SetNull)
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+
+  @@index([projectId])
+}
+
+model AuditLog {
+  id          String          @id @default(cuid())
+  actorId     String?
+  actor       User?           @relation("AuditActor", fields: [actorId], references: [id], onDelete: SetNull)
+  action      String
+  objectType  AuditObjectType
+  objectId    String
+  before      Json?
+  after       Json?
+  metadata    Json?
+  projectId   String?
+  project     Project?        @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  companyId   String?
+  company     Company?        @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  createdAt   DateTime        @default(now())
+
+  @@index([actorId])
+  @@index([objectType, objectId])
+  @@index([projectId])
+  @@index([createdAt])
+}

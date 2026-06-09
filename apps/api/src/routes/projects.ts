@@ -1,0 +1,127 @@
+import type { FastifyInstance } from "fastify";
+import { prisma } from "@maios/database";
+import { writeAuditLog } from "@maios/security";
+import { createProjectSchema, idSchema, updateProjectSchema } from "@maios/shared";
+
+export async function registerProjectRoutes(app: FastifyInstance) {
+  app.get("/projects", async (request) => {
+    const query = request.query as { q?: string; limit?: string };
+    const take = Math.min(Number(query.limit ?? 50), 100);
+
+    return prisma.project.findMany({
+      take,
+      orderBy: { createdAt: "desc" },
+      where: query.q
+        ? {
+            OR: [
+              { title: { contains: query.q, mode: "insensitive" } },
+              { description: { contains: query.q, mode: "insensitive" } },
+            ],
+          }
+        : undefined,
+      include: {
+        _count: {
+          select: {
+            companies: true,
+            tasks: true,
+            decisions: true,
+            documents: true,
+          },
+        },
+      },
+    });
+  });
+
+  app.get("/projects/:id", async (request, reply) => {
+    const { id } = zParams(request.params);
+
+    const project = await prisma.project.findUnique({
+      where: { id },
+      include: {
+        eventEditions: true,
+        companies: { include: { company: true } },
+        tasks: true,
+        decisions: true,
+        documents: true,
+        marketBriefs: true,
+        conceptNotes: true,
+      },
+    });
+
+    if (!project) {
+      return reply.code(404).send({ error: "Project not found" });
+    }
+
+    return project;
+  });
+
+  app.post("/projects", async (request, reply) => {
+    const input = createProjectSchema.parse(request.body);
+    const project = await prisma.project.create({ data: input });
+
+    await writeAuditLog({
+      action: "PROJECT_CREATED",
+      objectType: "PROJECT",
+      objectId: project.id,
+      after: project,
+      projectId: project.id,
+    });
+
+    return reply.code(201).send(project);
+  });
+
+  app.patch("/projects/:id", async (request, reply) => {
+    const { id } = zParams(request.params);
+    const input = updateProjectSchema.parse(request.body);
+
+    const before = await prisma.project.findUnique({ where: { id } });
+    if (!before) {
+      return reply.code(404).send({ error: "Project not found" });
+    }
+
+    const after = await prisma.project.update({
+      where: { id },
+      data: input,
+    });
+
+    await writeAuditLog({
+      action: "PROJECT_UPDATED",
+      objectType: "PROJECT",
+      objectId: id,
+      before,
+      after,
+      projectId: id,
+    });
+
+    return after;
+  });
+
+  app.delete("/projects/:id", async (request, reply) => {
+    const { id } = zParams(request.params);
+    const before = await prisma.project.findUnique({ where: { id } });
+    if (!before) {
+      return reply.code(404).send({ error: "Project not found" });
+    }
+
+    const after = await prisma.project.update({
+      where: { id },
+      data: { status: "ARCHIVED" },
+    });
+
+    await writeAuditLog({
+      action: "PROJECT_DELETED",
+      objectType: "PROJECT",
+      objectId: id,
+      before,
+      after,
+      projectId: id,
+    });
+
+    return reply.code(204).send();
+  });
+}
+
+function zParams(params: unknown) {
+  const parsed = idSchema.parse((params as { id?: unknown }).id);
+  return { id: parsed };
+}
