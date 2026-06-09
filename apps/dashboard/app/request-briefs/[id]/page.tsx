@@ -132,7 +132,12 @@ export default async function RequestBriefDetailPage({ params }: { params: Promi
           {brief.status} · {brief.confidenceScore} · {formatDate(brief.createdAt)}
         </p>
         <dl className="stack">
-          <div><dt>Project</dt><dd>{brief.project?.title ?? "-"}</dd></div>
+          <div>
+            <dt>Project</dt>
+            <dd>
+              {brief.project ? <Link href={`/projects/${brief.project.id}`}>{brief.project.title}</Link> : "-"}
+            </dd>
+          </div>
           <div><dt>Request type</dt><dd>{brief.requestType ?? "-"}</dd></div>
           <div><dt>Client type</dt><dd>{brief.clientType ?? "-"}</dd></div>
           <div><dt>Industry</dt><dd>{brief.industry ?? "-"}</dd></div>

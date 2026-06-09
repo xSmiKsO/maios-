@@ -17,6 +17,9 @@ type Project = {
   nextAction?: string | null;
   createdAt: string;
   updatedAt?: string;
+  requestBriefs?: Array<{ id: string; title: string; status: string; createdAt: string }> | null;
+  marketBriefs?: Array<{ id: string; title: string; status: string; createdAt: string }> | null;
+  conceptNotes?: Array<{ id: string; title: string; status: string; createdAt: string }> | null;
 };
 
 type LoadResult = {
@@ -89,6 +92,51 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
           <div><dt>Confidence</dt><dd>{project.confidenceScore ?? "-"}</dd></div>
           <div><dt>Next action</dt><dd>{project.nextAction ?? "-"}</dd></div>
         </dl>
+      </section>
+
+      <section className="card">
+        <h3>Request Briefs</h3>
+        {!project.requestBriefs?.length ? <p className="muted">No request briefs linked yet.</p> : null}
+        <div className="list">
+          {project.requestBriefs?.map((brief) => (
+            <Link key={brief.id} href={`/request-briefs/${brief.id}`} className="item item-link">
+              <strong>{brief.title}</strong>
+              <p className="muted">
+                {brief.status} · {formatDate(brief.createdAt)}
+              </p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="card">
+        <h3>Market Briefs</h3>
+        {!project.marketBriefs?.length ? <p className="muted">No market briefs linked yet.</p> : null}
+        <div className="list">
+          {project.marketBriefs?.map((brief) => (
+            <Link key={brief.id} href={`/market-briefs/${brief.id}`} className="item item-link">
+              <strong>{brief.title}</strong>
+              <p className="muted">
+                {brief.status} · {formatDate(brief.createdAt)}
+              </p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="card">
+        <h3>Concept Notes</h3>
+        {!project.conceptNotes?.length ? <p className="muted">No concept notes linked yet.</p> : null}
+        <div className="list">
+          {project.conceptNotes?.map((note) => (
+            <Link key={note.id} href={`/concept-notes/${note.id}`} className="item item-link">
+              <strong>{note.title}</strong>
+              <p className="muted">
+                {note.status} · {formatDate(note.createdAt)}
+              </p>
+            </Link>
+          ))}
+        </div>
       </section>
     </main>
   );

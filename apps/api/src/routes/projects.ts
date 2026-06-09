@@ -26,6 +26,7 @@ export async function registerProjectRoutes(app: FastifyInstance) {
             tasks: true,
             decisions: true,
             documents: true,
+            requestBriefs: true,
           },
         },
       },
@@ -45,6 +46,7 @@ export async function registerProjectRoutes(app: FastifyInstance) {
         documents: true,
         marketBriefs: true,
         conceptNotes: true,
+        requestBriefs: true,
       },
     });
 

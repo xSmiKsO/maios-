@@ -110,6 +110,14 @@ async function main() {
     "POST /market-briefs",
   ).then((response) => response.json());
 
+  const filteredMarketBriefs = await assertOk(
+    await fetch(`${baseUrl}/market-briefs?projectId=${encodeURIComponent(project.id)}`),
+    "GET /market-briefs?projectId",
+  ).then((response) => response.json());
+  if (!filteredMarketBriefs.some((item) => item.id === marketBrief.id)) {
+    throw new Error("Filtered market briefs did not include the created market brief");
+  }
+
   const fetchedMarketBrief = await assertOk(
     await fetch(`${baseUrl}/market-briefs/${marketBrief.id}`),
     "GET /market-briefs/:id",
@@ -161,6 +169,14 @@ async function main() {
     }),
     "POST /concept-notes",
   ).then((response) => response.json());
+
+  const filteredConceptNotes = await assertOk(
+    await fetch(`${baseUrl}/concept-notes?projectId=${encodeURIComponent(project.id)}`),
+    "GET /concept-notes?projectId",
+  ).then((response) => response.json());
+  if (!filteredConceptNotes.some((item) => item.id === conceptNote.id)) {
+    throw new Error("Filtered concept notes did not include the created concept note");
+  }
 
   const fetchedConceptNote = await assertOk(
     await fetch(`${baseUrl}/concept-notes/${conceptNote.id}`),
