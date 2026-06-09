@@ -160,6 +160,30 @@ export const createConceptNoteSchema = z.object({
 
 export const updateConceptNoteSchema = createConceptNoteSchema.partial();
 
+export const createRequestBriefSchema = z.object({
+  projectId: z.string().optional(),
+  title: z.string().min(2).max(220),
+  requestType: z.string().max(120).optional(),
+  clientType: z.string().max(120).optional(),
+  industry: z.string().max(160).optional(),
+  geography: z.string().max(160).optional(),
+  objective: z.string().max(5000).optional(),
+  targetAudience: z.string().max(5000).optional(),
+  initialIdea: z.string().max(10000).optional(),
+  clarifiedNeed: z.string().max(10000).optional(),
+  expectedDeliverables: z.record(z.string(), z.unknown()).optional(),
+  constraints: z.record(z.string(), z.unknown()).optional(),
+  assumptions: z.record(z.string(), z.unknown()).optional(),
+  budgetRange: z.string().max(160).optional(),
+  timeline: z.string().max(160).optional(),
+  source: z.string().max(300).optional(),
+  status: entityStatusSchema,
+  confidenceScore: confidenceScoreSchema,
+  ownerId: z.string().optional(),
+});
+
+export const updateRequestBriefSchema = createRequestBriefSchema.partial();
+
 export type CreateProjectInput = z.infer<typeof createProjectSchema>;
 export type UpdateProjectInput = z.infer<typeof updateProjectSchema>;
 export type CreateCompanyInput = z.infer<typeof createCompanySchema>;
@@ -176,3 +200,5 @@ export type CreateMarketBriefInput = z.infer<typeof createMarketBriefSchema>;
 export type UpdateMarketBriefInput = z.infer<typeof updateMarketBriefSchema>;
 export type CreateConceptNoteInput = z.infer<typeof createConceptNoteSchema>;
 export type UpdateConceptNoteInput = z.infer<typeof updateConceptNoteSchema>;
+export type CreateRequestBriefInput = z.infer<typeof createRequestBriefSchema>;
+export type UpdateRequestBriefInput = z.infer<typeof updateRequestBriefSchema>;

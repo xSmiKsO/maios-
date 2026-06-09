@@ -163,6 +163,33 @@ VALUES (
   now()
 )
 ON CONFLICT ("id") DO NOTHING;
+
+INSERT INTO "RequestBrief" ("id","projectId","title","requestType","clientType","industry","geography","objective","targetAudience","initialIdea","clarifiedNeed","expectedDeliverables","constraints","assumptions","budgetRange","timeline","source","status","confidenceScore","ownerId","createdAt","updatedAt")
+VALUES (
+  '00000000-0000-0000-0000-000000000011',
+  '00000000-0000-0000-0000-000000000002',
+  'Meristina Business Forum — Initial Request',
+  'EVENT_CONCEPT',
+  'Internal',
+  'Events / B2B / Media / Tourism',
+  'Morocco',
+  'Clarify the initial request before market research or concept design.',
+  'Meristina leadership',
+  'A business forum idea that may need validation and qualification.',
+  'A structured brief that can guide PULSE, NOVA and future research work.',
+  '{"format":"brief","outputs":["qualified need","next steps"]}'::jsonb,
+  '{"budget":"not yet defined","timing":"to be confirmed"}'::jsonb,
+  '{"assumption":"The request should be qualified before solutioning"}'::jsonb,
+  'TBD',
+  'Q3 2026',
+  'seed',
+  'NEEDS_REVIEW',
+  85,
+  '00000000-0000-0000-0000-000000000001',
+  now(),
+  now()
+)
+ON CONFLICT ("id") DO NOTHING;
 `;
 
 execFileSync(
