@@ -2,6 +2,7 @@ import type { FastifyInstance } from "fastify";
 import { Prisma, prisma } from "@maios/database";
 import { writeAuditLog } from "@maios/security";
 import { createConceptNoteSchema, idSchema, updateConceptNoteSchema } from "@maios/shared";
+import { buildConceptNoteMarkdown } from "./export-markdown.js";
 
 export async function registerConceptNoteRoutes(app: FastifyInstance) {
   app.get("/concept-notes", async (request) => {
@@ -14,6 +15,23 @@ export async function registerConceptNoteRoutes(app: FastifyInstance) {
         project: { select: { id: true, title: true } },
       },
     });
+  });
+
+  app.get("/concept-notes/:id/export.md", async (request, reply) => {
+    const { id } = zParams(request.params);
+    const note = await prisma.conceptNote.findUnique({
+      where: { id },
+      include: {
+        project: { select: { id: true, title: true } },
+        owner: { select: { id: true, name: true, email: true } },
+      },
+    });
+
+    if (!note) {
+      return reply.code(404).send({ error: "Concept note not found" });
+    }
+
+    return reply.type("text/markdown; charset=utf-8").send(buildConceptNoteMarkdown(note));
   });
 
   app.get("/concept-notes/:id", async (request, reply) => {

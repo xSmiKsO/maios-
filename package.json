@@ -14,6 +14,7 @@
     "smoke:documents": "node scripts/smoke-documents.mjs",
     "smoke:intake": "node scripts/smoke-intake.mjs",
     "smoke:pulse-nova": "node scripts/smoke-pulse-nova.mjs",
+    "smoke:exports": "node scripts/smoke-exports.mjs",
     "smoke:ui": "node scripts/smoke-ui.mjs",
     "db:generate": "dotenv -e .env -- pnpm --filter @maios/database db:generate",
     "db:migrate": "dotenv -e .env -- pnpm --filter @maios/database db:migrate",

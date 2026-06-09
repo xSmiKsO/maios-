@@ -15,6 +15,7 @@ pnpm check:local
 pnpm smoke:ui
 pnpm smoke:intake
 pnpm smoke:pulse-nova
+pnpm smoke:exports
 pnpm smoke:audit
 pnpm smoke:documents
 ```
@@ -63,6 +64,7 @@ In restricted sandboxes, smoke:audit, smoke:documents or smoke:ui may report EPE
 - Request Briefs: `http://localhost:3001/request-briefs`
 - Market Briefs: `http://localhost:3001/market-briefs`
 - Concept Notes: `http://localhost:3001/concept-notes`
+- Markdown exports are available from each detail page via a direct `.md` link.
 
 The dashboard supports create, read and minimal update for MAIOS Core resources.
 The dashboard supports create, read, minimal update and archive/delete actions for MAIOS Core resources.
@@ -72,3 +74,4 @@ The V0 seed includes at least one Document so the Documents flow is visible from
 PULSE/NOVA V0 are structured strategic records only. AI generation, agents, scraping and advanced research workflows are intentionally out of scope for this phase.
 Intake V0 is the entry layer before PULSE/NOVA. RequestBrief represents the need before market analysis or concept design.
 Projects can be used as the linking layer between RequestBriefs, MarketBriefs and ConceptNotes.
+Markdown exports provide controlled, non-AI deliverables for RequestBriefs, MarketBriefs, ConceptNotes and Projects.

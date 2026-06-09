@@ -2,6 +2,7 @@ import type { FastifyInstance } from "fastify";
 import { prisma } from "@maios/database";
 import { writeAuditLog } from "@maios/security";
 import { createProjectSchema, idSchema, updateProjectSchema } from "@maios/shared";
+import { buildProjectMarkdown } from "./export-markdown.js";
 
 export async function registerProjectRoutes(app: FastifyInstance) {
   app.get("/projects", async (request) => {
@@ -31,6 +32,35 @@ export async function registerProjectRoutes(app: FastifyInstance) {
         },
       },
     });
+  });
+
+  app.get("/projects/:id/export.md", async (request, reply) => {
+    const { id } = zParams(request.params);
+
+    const project = await prisma.project.findUnique({
+      where: { id },
+      include: {
+        owner: { select: { id: true, name: true, email: true } },
+        requestBriefs: {
+          orderBy: { createdAt: "desc" },
+          select: { id: true, title: true, status: true },
+        },
+        marketBriefs: {
+          orderBy: { createdAt: "desc" },
+          select: { id: true, title: true, status: true },
+        },
+        conceptNotes: {
+          orderBy: { createdAt: "desc" },
+          select: { id: true, title: true, status: true },
+        },
+      },
+    });
+
+    if (!project) {
+      return reply.code(404).send({ error: "Project not found" });
+    }
+
+    return reply.type("text/markdown; charset=utf-8").send(buildProjectMarkdown(project));
   });
 
   app.get("/projects/:id", async (request, reply) => {

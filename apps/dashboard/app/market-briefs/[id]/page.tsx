@@ -102,7 +102,10 @@ export default async function MarketBriefDetailPage({ params }: { params: Promis
       <section className="card">
         <div className="section-head">
           <h2>{brief.title}</h2>
-          <Link href="/market-briefs">Back to list</Link>
+          <div className="inline-actions">
+            <Link href={`/market-briefs/${brief.id}/export.md`}>Export Markdown</Link>
+            <Link href="/market-briefs">Back to list</Link>
+          </div>
         </div>
         <p className="muted">
           {brief.market} · {brief.status} · {brief.confidenceScore} · {formatDate(brief.createdAt)}
