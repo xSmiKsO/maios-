@@ -12,16 +12,16 @@
 
 ---
 
-## ✈️ 1. LES VOLS (Ryanair, cabine seulement)
+## ✈️ 1. LES VOLS (open-jaw : entrée Stansted, sortie Gatwick)
 
-| | Date | Vol | Départ | Arrivée |
-|---|---|---|---|---|
-| **Aller** | Lun 13/07 | Rabat (RBA) → Londres Stansted (STN) | **19h55–22h05** | **23h05–01h15** (nuit !) |
-| **Retour** | Jeu 16/07 | Londres Stansted (STN) → Rabat (RBA) | **16h00–18h25** | ~22h00 (heure Maroc) |
+| | Date | Compagnie | Vol | Départ | Arrivée |
+|---|---|---|---|---|---|
+| **Aller** | Lun 13/07 | **Ryanair** | Rabat (RBA) → Londres **Stansted** (STN) | **21h30** | **00h40** (nuit ! → 14/07) |
+| **Retour** | Jeu 16/07 | **Royal Air Maroc** | Londres **Gatwick** (LGW) → **Casablanca M5** (CMN) | **16h50** | **20h15** (heure Maroc) |
 
-- Durée ~3h10. ⚠️ **Vérifie le jour exact** : RBA→STN vole 5j/7, STN→RBA seulement 3j/7. Confirme que le **jeudi 16/07** opère bien sur ryanair.com.
-- **Réserve cabine “Personnel/Small bag” uniquement** (sac 40×20×25 cm sous le siège). PAS de sac 10 kg ni soute (£40–120 A/R = budget mort).
-- Astuce filou : enregistre-toi en ligne **dès l'ouverture (J-60)** et **télécharge la carte d'embarquement dans l'app Ryanair** (sinon £55 de réimpression à l'aéroport).
+- ⚠️ **Aller (Ryanair)** : cabine seulement → **sac 40×20×25 cm sous le siège**. PAS de soute (£40–120). Carte d'embarquement **dans l'app Ryanair** (sinon £55 à l'aéroport). Enregistrement en ligne dès l'ouverture.
+- ✅ **Retour (RAM)** : compagnie classique → **23 kg en soute + bagage cabine INCLUS** dans le billet. Tu peux donc **ramener une vraie valise / souvenirs / courses** au retour. Enregistrement RAM ouvre ~24h avant ; **présente-toi 2h30–3h avant** (vol international).
+- 🔁 **Open-jaw** : tu arrives au **nord-est** (Stansted) et repars du **sud** (Gatwick) → logistique différente à l'aller et au retour (voir §4 et §7).
 
 ---
 
@@ -52,22 +52,24 @@
 
 ---
 
-## 🌙 4. JOUR 0 — LUNDI 13/07 — ARRIVÉE DE NUIT + NAVETTE (le point clé)
+## 🌙 4. JOUR 0 — LUNDI 13/07 — ARRIVÉE 00h40 À STANSTED (le point clé)
 
-Tu atterris à **Stansted entre 23h05 et 01h15**. Voici les 2 scénarios :
+Tu atterris à **00h40** → **après le dernier Stansted Express (~00h30)**. C'est donc **coach de nuit obligatoire**. Pas de panique, ça roule 24h/24.
 
-### 🅰️ Si tu arrives AVANT ~00h00 → **Stansted Express (train)**
-- Direction **Liverpool Street**, 47 min, dernier train ~**00h30**.
-- Prix : **~£11–15 si réservé à l'avance** (app Trainline / stanstedexpress.com) vs £20,70 sur place.
-- À Liverpool Street → **10 min à pied** ou 1 station jusqu'à Wombat's (Aldgate East).
+### ✅ Plan de nuit (le bon)
+1. **Passeport/immigration** : à Stansted, file « visa nationals » la nuit = compte **30–45 min**. Sois patient, garde visa + adresse du dortoir prêts.
+2. **Coach National Express A7/A8 (24h/24)** → **Liverpool Street / Stratford**.
+   - Départs toutes les ~20–30 min **toute la nuit**, **dès £11** réservé à l'avance (app National Express ou Airport Bus Express / Terravision ~£10).
+   - ~60–75 min de trajet.
+3. **Liverpool Street → Wombat's (Aldgate East)** : 10 min à pied, ou **Bolt/Uber court ~£6–9** (recommandé à 2h–3h du matin avec ton sac).
 
-### 🅱️ Si tu arrives APRÈS minuit (01h15) → **Coach National Express 24h/24**
-- Ligne **A7 → Liverpool Street / Stratford** (ou A6 → Victoria), départ toutes les ~20–30 min, **toute la nuit**.
-- Prix : **dès £11** réservé à l'avance (app National Express).
-- ~60–75 min → Liverpool Street → court trajet jusqu'au dortoir.
-- Si tu es épuisé à 2h du matin : un **Bolt/Uber** depuis Liverpool Street au dortoir = ~£6–10 (court). Évite un Uber depuis l'aéroport (£60+).
+⏱️ **Timing réaliste** : atterrissage 00h40 → sorti vers 01h30 → coach ~02h00 → Liverpool St ~03h00 → dortoir ~03h15.
 
-🧠 **Astuce** : réserve la navette **à l'avance dans l'app** AVANT de partir du Maroc (prix bloqué + pas de stress de nuit). Choisis un horaire large (les billets Stansted Express “off-peak” sont souvent flexibles).
+🧠 **Astuces de nuit** :
+- Réserve le coach **dans l'app AVANT de quitter le Maroc** (horaire large, prix bloqué).
+- **Confirme le check-in 24h/24** avec Wombat's et préviens-les d'une **arrivée vers 3h** (mets-le dans la réservation).
+- **N'prends PAS d'Uber depuis l'aéroport** (£60+). Le coach + Bolt en ville = ~£15 max.
+- Garde **£30 cash** de secours pour la nuit.
 
 > 🛏️ **Cette nuit-là** : check-in, dodo. On ne visite pas. C'est pour ça qu'on a pris un dortoir à réception 24h.
 
@@ -108,18 +110,25 @@ Tu atterris à **Stansted entre 23h05 et 01h15**. Voici les 2 scénarios :
 
 ---
 
-## ☀️ 7. JOUR 3 — JEUDI 16/07 — « Dernière matinée + retour »
+## ☀️ 7. JOUR 3 — JEUDI 16/07 — « Dernière matinée + retour depuis GATWICK »
+
+Vol **RAM Gatwick → Casa à 16h50**. Gatwick = **sud** de Londres. Présente-toi **~14h00** (vol international, full-service).
 
 | Heure | Plan |
 |---|---|
-| 08h30 | Petit-déj + **check-out** (laisse ton sac à la consigne du dortoir, souvent gratuit/£2) |
-| 09h00 | Au choix : **Natural History Museum** OU **V&A** OU **Science Museum** (South Kensington, tous **GRATUITS**, collés) |
-| 11h00 | Dernière balade / souvenirs / **Hyde Park** |
-| 12h30 | Récupère le sac au dortoir |
-| **13h00** | **Départ vers Stansted** (train Stansted Express ou coach) — il faut être à l'aéroport **~2h avant**, soit **14h00–16h25** selon ton heure de vol |
-| 16h00–18h25 | ✈️ Décollage **STN → Rabat** |
+| 08h00 | Petit-déj + **check-out** (consigne sac au dortoir si besoin) |
+| 08h30 | Dernière visite rapide **proche du sud** : **Tate Modern**, **Borough Market**, ou musées South Kensington (tous **GRATUITS**) |
+| 11h00 | Souvenirs / dernières courses halal (tu peux remplir la **valise soute RAM**) |
+| 11h45 | Récupère le sac, direction **Londres Victoria** |
+| **12h15** | **Départ vers Gatwick** depuis **Victoria** : |
+| | • **Thameslink** (depuis St Pancras/Blackfriars/London Bridge) ~£8–12 — le moins cher |
+| | • **National Express coach** depuis Victoria — **dès £6** |
+| | • (Évite le **Gatwick Express** £20+ : inutile) |
+| ~13h15 | Arrivée Gatwick |
+| **14h00** | Check-in RAM + dépôt bagage soute + sécurité |
+| **16h50** | ✈️ Décollage **LGW → Casablanca M5** → arrivée **20h15** |
 
-🧠 **Marge de sécurité** : Stansted est à 47 min en train de Liverpool St. Prévois large (trafic, sécurité). Mieux vaut 1h d'attente que rater le vol.
+🧠 **Marge de sécurité** : Victoria → Gatwick = ~30 min (train) / ~1h (coach). Pars **3h avant** le vol pour gérer le check-in RAM + soute. Mieux vaut attendre que courir.
 
 ---
 
@@ -158,16 +167,19 @@ Tu atterris à **Stansted entre 23h05 et 01h15**. Voici les 2 scénarios :
 
 | Poste | £ | DH |
 |---|---|---|
-| Vols A/R Ryanair (cabine only) | 130 | 1 638 |
-| Navette Stansted A/R (coach/train avancé) | 24 | 302 |
+| Vols (Ryanair aller cabine + RAM retour soute incluse) — **déjà réservés** | — | *ton tarif* |
+| Coach Stansted → Liverpool St (nuit) | 11 | 139 |
+| Bolt court Liverpool St → dortoir (nuit) | 8 | 101 |
 | Dortoir 3 nuits (£26) | 78 | 983 |
+| London → Gatwick (Thameslink/coach) | 10 | 126 |
 | Transport Londres (3 j, sans contact + marche) | 18 | 227 |
 | Nourriture 4 j (supermarché + TGTG + 2 wraps) | 48 | 605 |
 | 1 free walking tour (pourboire) | 12 | 151 |
 | Imprévus / souvenirs | 15 | 189 |
-| **TOTAL** | **~£325** | **~4 095 DH** ✅ |
+| **TOTAL hors vols** | **~£200** | **~2 520 DH** |
 
-> ✅ **Dans le budget 4 000–5 000 DH** — **À CONDITION** : cabine only, dortoir, bouffe maline.
+> 💡 Hors vols, tu es à **~2 520 DH** au sol. Ajoute le prix de tes billets (Ryanair + RAM) pour le total.
+> ⚠️ La **RAM est plus chère** que Ryanair retour (~£100–150 le tronçon), donc le **total dépassera sans doute 5 000 DH** — mais tu gagnes **bagage soute inclus** + arrivée directe à Casa.
 > ⚠️ **+£115 (~1 450 DH) si le visa UK n'est pas déjà payé.**
 
 ---
@@ -189,8 +201,9 @@ Tu atterris à **Stansted entre 23h05 et 01h15**. Voici les 2 scénarios :
 ## ⚠️ 12. PIÈGES À ÉVITER
 - ❌ Ajouter un bagage soute (explose le budget).
 - ❌ Acheter le billet de navette sur place (prix doublé).
-- ❌ Prendre un Uber depuis Stansted (£60+).
-- ❌ Oublier le **jour d'opération** du vol retour (jeu. 16/07 à confirmer).
+- ❌ Prendre un Uber depuis Stansted (£60+) — coach de nuit à la place.
+- ❌ Aller à **Stansted** pour le retour : le retour part de **GATWICK** (sud) ! Ne te trompe pas d'aéroport.
+- ❌ Prendre le **Gatwick Express** (£20+) : Thameslink/coach bien moins cher.
 - ❌ Compter sur du cash / change : tout se paie sans contact.
 - ❌ Sous-estimer le **délai du visa** (le vrai risque n°1).
 
