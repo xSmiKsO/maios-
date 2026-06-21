@@ -1,14 +1,14 @@
-# 🇬🇧 PLAN A — LONDRES, 3 NUITS — Départ 13/07/2026
+# 🇬🇧 PLAN A — LONDRES, 3 NUITS (2 bases) — Départ 13/07/2026
 
 > Plan « de Lucifer » : minute par minute, apps, astuces, pièges.
-> Taux : **1 £ ≈ 12,6 DH**. Budget cible : 4 000–5 000 DH (hors visa UK ~1 450 DH).
+> Taux : **1 £ ≈ 12,6 DH**. Budget : 4 000–5 000 DH. **Visa UK : ✅ déjà obtenu.**
 
 ---
 
-## 🚨 0. LE VISA (à régler avant tout)
-- Passeport marocain = **Standard Visitor Visa obligatoire** (~£115 ≈ 1 450 DH).
-- Délai ~3 semaines → déposer la demande + biométrie (TLScontact Casa/Rabat) **immédiatement**.
-- Le système « ETA » ne concerne PAS les Marocains.
+## ✅ 0. DOCS & SANTÉ
+- **Visa UK : OK** (déjà en main) — garde une **photo du passeport + visa** dans le cloud.
+- **Assurance voyage** pas chère (~£5–10) recommandée.
+- **Carte bancaire sans contact** (+ Apple/Google Pay) = paie tout. Préviens ta banque. ~£30 cash de secours.
 
 ---
 
@@ -25,13 +25,24 @@
 
 ---
 
-## 🏨 2. LE CAMP DE BASE
-**Wombat's City Hostel London** (Aldgate East / Whitechapel) — ~£25–30/nuit en dortoir.
-- ✅ À 10 min de **Liverpool Street** (là où arrive la navette de Stansted).
-- ✅ En plein **quartier halal** (Whitechapel, Brick Lane, Tooting accessible).
-- ✅ Réception **24h/24** (indispensable vu l'arrivée de nuit — confirme le late check-in en réservant).
-- Alternatives : Safestay, Generator London, St Christopher's Inns (Liverpool St).
-- 👉 **Réserve sur Hostelworld MAINTENANT** (lits de juillet partent vite).
+## 🏨 2. LES 2 CAMPS DE BASE (2 nuits + 1 nuit, ultra-centraux)
+
+On dort **3 nuits** : 2 au centre-nord, 1 à l'ouest (proche musées + Harrods + sur le chemin de Gatwick). Moins de métro, plus de marche, tout est touristique.
+
+### 🅰️ Base 1 — Centre/Nord (nuits du 13 + 14/07)
+**Generator London** *ou* **Clink78** (quartier **King's Cross / Bloomsbury**) — ~£28–35/nuit.
+- ✅ **Réception 24h/24** (vital pour l'arrivée à 3h du matin — préviens-les).
+- ✅ À 10 min à pied du **British Museum**, proche **Camden**, **Covent Garden**, gares St Pancras/Euston.
+- ✅ Facile depuis Liverpool Street à l'arrivée (ligne Hammersmith&City/Circle, ou Bolt de nuit).
+
+### 🅱️ Base 2 — Ouest (nuit du 15/07)
+**Astor Hyde Park** *ou* **YHA London Earl's Court** (quartier **South Kensington / Knightsbridge**) — ~£28–35/nuit.
+- ✅ À pied des **3 grands musées** (Natural History, V&A, Science) + **Harrods** + **Hyde Park**.
+- ✅ Côté **sud-ouest** → trajet plus simple vers **Gatwick** le dernier jour.
+- ✅ Proche **Edgware Road** (quartier halal libanais).
+
+👉 **Réserve les deux sur Hostelworld MAINTENANT** (lits de juillet partent vite). Coût total dortoir : ~£90 (3 nuits).
+🧳 Le **15/07 au matin** : checkout Base 1 → tu déposes ton sac à Base 2 (consigne) avant de visiter l'ouest.
 
 ---
 
@@ -61,13 +72,13 @@ Tu atterris à **00h40** → **après le dernier Stansted Express (~00h30)**. C'
 2. **Coach National Express A7/A8 (24h/24)** → **Liverpool Street / Stratford**.
    - Départs toutes les ~20–30 min **toute la nuit**, **dès £11** réservé à l'avance (app National Express ou Airport Bus Express / Terravision ~£10).
    - ~60–75 min de trajet.
-3. **Liverpool Street → Wombat's (Aldgate East)** : 10 min à pied, ou **Bolt/Uber court ~£6–9** (recommandé à 2h–3h du matin avec ton sac).
+3. **Liverpool Street → Base 1 (King's Cross)** : à 3h du matin un **lundi**, **PAS de métro** (le night tube ne roule que ven/sam). Options : **bus de nuit £1,75** (N205/N253, sans contact) — le moins cher ; ou **Bolt/Uber ~£8–10** (confort recommandé avec ton sac).
 
-⏱️ **Timing réaliste** : atterrissage 00h40 → sorti vers 01h30 → coach ~02h00 → Liverpool St ~03h00 → dortoir ~03h15.
+⏱️ **Timing réaliste** : atterrissage 00h40 → sorti vers 01h30 → coach ~02h00 → Liverpool St ~03h00 → dortoir ~03h20.
 
 🧠 **Astuces de nuit** :
-- Réserve le coach **dans l'app AVANT de quitter le Maroc** (horaire large, prix bloqué).
-- **Confirme le check-in 24h/24** avec Wombat's et préviens-les d'une **arrivée vers 3h** (mets-le dans la réservation).
+- Réserve le coach **dans l'app AVANT de quitter le Maroc** (horaire large, prix bloqué). Coach = **£19,5** (prix que tu as trouvé).
+- **Confirme le check-in 24h/24** avec la Base 1 et préviens-les d'une **arrivée vers 3h** (mets-le dans la réservation).
 - **N'prends PAS d'Uber depuis l'aéroport** (£60+). Le coach + Bolt en ville = ~£15 max.
 - Garde **£30 cash** de secours pour la nuit.
 
@@ -75,60 +86,67 @@ Tu atterris à **00h40** → **après le dernier Stansted Express (~00h30)**. C'
 
 ---
 
-## ☀️ 5. JOUR 1 — MARDI 14/07 — « Londres royal & musées » (coût visites : £0)
+## ☀️ 5. JOUR 1 — MARDI 14/07 — « Centre royal & Tamise » (Base 1) — visites £0
+
+> Tu as dormi peu (arrivée 3h) → démarre tranquille vers 10h. **Tu gardes la Base 1 ce soir.**
 
 | Heure | Plan | Astuce |
 |---|---|---|
-| 08h00 | Petit-déj au dortoir (courses Aldi/Lidl la veille au soir : pain, œufs, bananes, lait) | £1–2 |
-| 09h00 | **British Museum** (Great Russell St) — **GRATUIT** | Réserve un créneau gratuit en ligne ; entre par la porte arrière (Montague Pl) = moins de queue |
-| 11h30 | Marche vers **Covent Garden** → **Trafalgar Square** | Spectacles de rue gratuits |
-| 12h30 | **National Gallery** (Trafalgar Sq) — **GRATUIT** | Van Gogh, Monet… |
-| 13h30 | Déjeuner : wrap halal ou **Too Good To Go** récupéré le matin | £4–6 |
-| 14h30 | **Buckingham Palace** + **St James's Park** | La relève de la garde (**Changing of the Guard**) a lieu certains jours ~11h — vérifie l'agenda et inverse l'ordre si tu veux la voir |
+| 09h30 | Petit-déj au dortoir (courses Aldi/Lidl la veille : pain, œufs, bananes, lait) | £1–2 |
+| 10h30 | **British Museum** (à pied de la Base 1) — **GRATUIT** | Réserve un créneau gratuit en ligne ; entre par Montague Pl = moins de queue |
+| 12h30 | Marche **Covent Garden** (boutiques, artistes de rue) → **Trafalgar Square** | Spectacles gratuits |
+| 13h00 | Déjeuner : wrap halal ou **Too Good To Go** récupéré le matin | £4–6 |
+| 13h45 | **National Gallery** (Trafalgar Sq) — **GRATUIT** | Van Gogh, Monet… |
+| 15h00 | **Buckingham Palace** + **St James's Park** | **Changing of the Guard** certains jours ~11h — si tu y tiens, inverse le matin |
 | 16h00 | **Westminster** : Big Ben, Parliament, **Westminster Abbey** (extérieur) | Photos gratuites |
-| 17h00 | Balade **South Bank** : pont de Westminster → **London Eye** (vu d'en bas, gratuit) → Southbank Centre | Coucher de soleil sur la Tamise |
-| 19h00 | Dîner halal à **Tooting** ou retour vers Whitechapel | £5–8 |
-| Soir | Courses **Aldi/Lidl** pour le lendemain + check Too Good To Go | — |
+| 17h00 | Balade **South Bank** : pont de Westminster → **London Eye** (vu d'en bas) → Southbank Centre | Coucher de soleil sur la Tamise |
+| 19h00 | Retour Base 1 → **Camden Market** (proche) : ambiance + street food (filtre halal) | Gratuit à flâner |
+| Soir | Courses **Aldi/Lidl** + check Too Good To Go pour demain | — |
 
-🚇 Transport du jour : **plafond £8,90** (sans contact). Marche un max entre les sites proches.
+🚇 Transport : **plafond £8,90** (sans contact). Marche un max (tout est proche).
 
 ---
 
-## ☀️ 6. JOUR 2 — MERCREDI 15/07 — « Tamise, marchés & gratte-ciels » (coût visites : £0)
+## ☀️ 6. JOUR 2 — MERCREDI 15/07 — « Ouest chic : musées + Harrods + Hyde Park » (Base 2) — visites £0
+
+> **Matin : tu changes de base.** Checkout Base 1 → métro vers **South Kensington** → dépose ton sac à la **Base 2** (consigne), puis tu visites l'ouest, léger.
 
 | Heure | Plan | Astuce |
 |---|---|---|
-| 08h30 | Petit-déj dortoir | — |
-| 09h30 | **Tate Modern** (Bankside) — **GRATUIT** | Vue gratuite depuis le Turbine Hall ; étage Blavatnik = panorama |
-| 11h00 | **Millennium Bridge** → **St Paul's** (extérieur) → quartier de la City | — |
-| 11h45 | **Borough Market** (marché de bouffe le plus vieux de Londres) | Gratuit à flâner ; petites bouchées £2–5 ; cherche les stands halal |
-| 13h00 | **Tower Bridge** (extérieur, gratuit) + **Tower of London** (extérieur — l'entrée à £37 se saute) | Photos iconiques sans payer |
-| 14h30 | **Free walking tour** (SANDEMANs / GuruWalk) — départ centre | **Pourboire £10–15** ; THE meilleur rapport qualité/prix |
-| 17h00 | **Camden Market** (ambiance alternative + canal) ou **Shoreditch** (street art) | Gratuit ; bouffe street food (filtre halal) |
-| 19h00 | Dîner : **Whitechapel/Brick Lane** (Tayyabs, Lahore Kebab House — kebabs/seekh £5–8) | Karahi à partager = moins cher |
-| Soir | Préparer le sac pour le retour | — |
+| 08h30 | Petit-déj + **checkout Base 1** | — |
+| 09h30 | Métro King's Cross → **South Kensington** (Piccadilly line, direct) → dépose sac Base 2 | ~25 min |
+| 10h15 | **Natural History Museum** (le hall au dinosaure/baleine) — **GRATUIT** | Le bâtiment lui-même vaut le détour |
+| 12h00 | **Victoria & Albert (V&A)** ou **Science Museum** (juste à côté) — **GRATUIT** | Café V&A + cour intérieure = pause sympa |
+| 13h00 | Déjeuner : Too Good To Go / supermarché (Tesco South Ken) | £4–6 |
+| 14h00 | **HARRODS** (Knightsbridge, 10 min à pied) — **entrée GRATUITE** | Flâne dans le **Food Hall** somptueux + l'**escalier égyptien** ; window-shopping sans payer |
+| 15h30 | **Hyde Park** : Serpentine, Speakers' Corner, détente | Gratuit ; fontaines d'eau potable |
+| 16h30 | **Notting Hill** + **Portobello Road** (maisons colorées, marché) — Central/Circle line | Décor du film *Notting Hill* |
+| 17h30 | *(option)* **Westfield London** (Shepherd's Bush) — vrai grand centre commercial moderne | À 1 station de Notting Hill ; clim + food court |
+| 19h00 | Dîner halal **Edgware Road** (Ranoush/Soor — shawarma libanais £6–8, ouvert tard) | Quartier arabe, proche Hyde Park |
+| Soir | Retour Base 2, prépare le sac pour Gatwick | — |
 
 ---
 
 ## ☀️ 7. JOUR 3 — JEUDI 16/07 — « Dernière matinée + retour depuis GATWICK »
 
-Vol **RAM Gatwick → Casa à 16h50**. Gatwick = **sud** de Londres. Présente-toi **~14h00** (vol international, full-service).
+Vol **RAM Gatwick → Casa à 16h50**. Tu pars de la **Base 2 (ouest)** → Gatwick est au **sud** : trajet simple. Présente-toi **~14h00** (vol international, full-service).
 
 | Heure | Plan |
 |---|---|
-| 08h00 | Petit-déj + **check-out** (consigne sac au dortoir si besoin) |
-| 08h30 | Dernière visite rapide **proche du sud** : **Tate Modern**, **Borough Market**, ou musées South Kensington (tous **GRATUITS**) |
-| 11h00 | Souvenirs / dernières courses halal (tu peux remplir la **valise soute RAM**) |
-| 11h45 | Récupère le sac, direction **Londres Victoria** |
-| **12h15** | **Départ vers Gatwick** depuis **Victoria** : |
-| | • **Thameslink** (depuis St Pancras/Blackfriars/London Bridge) ~£8–12 — le moins cher |
+| 08h30 | Petit-déj + **checkout Base 2** (laisse le sac à la consigne) |
+| 09h00 | Dernière visite **ouest, légère** : **Science Museum** (si pas fait), **Hyde Park / Kensington Gardens**, ou **Harrods Food Hall** pour les souvenirs |
+| 11h00 | Souvenirs / courses (tu peux remplir la **valise soute RAM** — c'est inclus !) |
+| 11h45 | Récupère le sac à la Base 2 |
+| **12h15** | **Départ vers Gatwick** : métro **South Kensington → Victoria**, puis : |
+| | • **Thameslink** (Victoria/St Pancras/London Bridge → Gatwick) ~£8–12 — le moins cher |
 | | • **National Express coach** depuis Victoria — **dès £6** |
 | | • (Évite le **Gatwick Express** £20+ : inutile) |
 | ~13h15 | Arrivée Gatwick |
 | **14h00** | Check-in RAM + dépôt bagage soute + sécurité |
 | **16h50** | ✈️ Décollage **LGW → Casablanca M5** → arrivée **20h15** |
 
-🧠 **Marge de sécurité** : Victoria → Gatwick = ~30 min (train) / ~1h (coach). Pars **3h avant** le vol pour gérer le check-in RAM + soute. Mieux vaut attendre que courir.
+🧠 **Marge** : Victoria → Gatwick = ~30 min (train). Pars **3h avant** le vol (check-in RAM + soute). Mieux vaut attendre que courir.
+🚶 **Le free walking tour** (SANDEMANs/GuruWalk, pourboire £10–15) : cale-le en **option** un après-midi (J1 ou J2) si tu veux un guide local — top rapport qualité/prix.
 
 ---
 
@@ -165,27 +183,27 @@ Vol **RAM Gatwick → Casa à 16h50**. Gatwick = **sud** de Londres. Présente-t
 
 ## 💷 10. BUDGET FINAL DÉTAILLÉ (Plan A)
 
-| Poste | £ | DH |
+| Poste | DH (réaliste) | DH (lean) |
 |---|---|---|
-| Vols (Ryanair aller cabine + RAM retour soute incluse) — **déjà réservés** | — | *ton tarif* |
-| Coach Stansted → Liverpool St (nuit) | 11 | 139 |
-| Bolt court Liverpool St → dortoir (nuit) | 8 | 101 |
-| Dortoir 3 nuits (£26) | 78 | 983 |
-| London → Gatwick (Thameslink/coach) | 10 | 126 |
-| Transport Londres (3 j, sans contact + marche) | 18 | 227 |
-| Nourriture 4 j (supermarché + TGTG + 2 wraps) | 48 | 605 |
-| 1 free walking tour (pourboire) | 12 | 151 |
-| Imprévus / souvenirs | 15 | 189 |
-| **TOTAL hors vols** | **~£200** | **~2 520 DH** |
+| **Vol aller Ryanair** (240) + **retour RAM** (2 320) — **réservés** | 2 560 | 2 560 |
+| Coach Stansted (nuit) — **£19,5** | 246 | 246 |
+| Liverpool St → Base 1 (nuit) — Bolt £10 / **bus de nuit £1,75** | 126 | 22 |
+| Dortoir 3 nuits (2 bases, £28–30/nuit) | 1 134 | 1 058 |
+| Londres → Gatwick (Thameslink/coach) | 126 | 101 |
+| Transport Londres (2–3 j, sans contact + marche) | 227 | 189 |
+| Nourriture 4 j (supermarché + TGTG + wraps) | 605 | 504 |
+| Free walking tour (pourboire) — optionnel | 151 | 0 |
+| Imprévus / souvenirs | 189 | 126 |
+| **TOTAL** | **~5 364 DH** | **~4 806 DH** ✅ |
 
-> 💡 Hors vols, tu es à **~2 520 DH** au sol. Ajoute le prix de tes billets (Ryanair + RAM) pour le total.
-> ⚠️ La **RAM est plus chère** que Ryanair retour (~£100–150 le tronçon), donc le **total dépassera sans doute 5 000 DH** — mais tu gagnes **bagage soute inclus** + arrivée directe à Casa.
-> ⚠️ **+£115 (~1 450 DH) si le visa UK n'est pas déjà payé.**
+> 💡 **Le retour RAM (2 320 DH) pèse lourd** dans le budget → le total réaliste est **~5 200–5 400 DH**, soit **légèrement au-dessus de 5 000 DH**.
+> ✅ Pour **repasser sous 5 000 DH** (colonne *lean*) : **bus de nuit £1,75** au lieu de Bolt, dortoir à £28, nourriture maline (Aldi/Lidl + TGTG), et walking tour en option pourboire libre.
+> 🎁 En échange tu as le **bagage soute RAM inclus** + arrivée **directe à Casa M5**.
 
 ---
 
 ## 🦊 11. ASTUCES DE FILOU (bonus)
-1. **Réserve tout aujourd'hui** : les prix Ryanair + dortoir montent chaque jour avant la mi-juillet.
+1. **Réserve les 2 dortoirs aujourd'hui** (Base 1 + Base 2) : les lits de mi-juillet partent vite. Mets « arrivée 3h du matin » dans la résa Base 1.
 2. **Carte d'embarquement dans l'app** avant l'aéroport (sinon £55).
 3. **Gourde vide** dans le sac → remplis aux **fontaines gratuites** (musées, gares). Zéro eau achetée.
 4. **Musées = wifi + toilettes + repos** gratuits entre deux visites.
@@ -205,7 +223,8 @@ Vol **RAM Gatwick → Casa à 16h50**. Gatwick = **sud** de Londres. Présente-t
 - ❌ Aller à **Stansted** pour le retour : le retour part de **GATWICK** (sud) ! Ne te trompe pas d'aéroport.
 - ❌ Prendre le **Gatwick Express** (£20+) : Thameslink/coach bien moins cher.
 - ❌ Compter sur du cash / change : tout se paie sans contact.
-- ❌ Sous-estimer le **délai du visa** (le vrai risque n°1).
+- ❌ Chercher le **métro à 3h du matin** un lundi (il ne roule pas) → bus de nuit / Bolt.
+- ❌ Oublier de **récupérer ton sac à la Base 2** avant de filer à Gatwick.
 
 ---
 
